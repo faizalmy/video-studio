@@ -6,6 +6,7 @@ A made-up brand so every field has a sample. Replace all of it with your own.
 - **Site:** https://tallow.example
 - **Verbatim text sources:** homepage h1 and subline only
 - **Allowed lines:** "Ledgers that balance themselves" / "Bookkeeping for small studios"
+- **Call to action:** "Start a free ledger" (homepage button, verbatim); no install command
 - **Never say:** "AI-powered", competitor names, any figure not on the site
 
 ## Look
@@ -13,6 +14,12 @@ A made-up brand so every field has a sample. Replace all of it with your own.
 - **Type:** the site's own self-hosted display face for titles; system-ui for small text
 - **Radius, grain, theme:** radius 10, fine grain behind UI only, light default
 - **Logo:** brand/logo.svg; the circle in the mark is the lead element
+
+## Captions
+- **Face and weight:** the site's display face at 800
+- **Ink and stroke:** paper #f4f1ec with an ink #141210 stroke at 5% of the type size
+- **Key word:** #c9d6cc, a pale tonal tint of the accent
+- **Theme:** light captions over dark footage; ink captions with a paper stroke over light footage
 
 ## Product
 - **Where to capture:** https://tallow.example/demo (light), add ?theme=dark for dark

@@ -1,5 +1,5 @@
 // Placeholder product screens, drawn in React. They stand in for the live takes and stills of a real product:
-// replace <Screen> with your own capture (an Html5Video of a take, or an Img of a still) when you have one.
+// replace <Screen> with your own capture (an OffthreadVideo of a take, or an Img of a still) when you have one.
 // The base screen is 1920x1205 = a 3840x2410 take at half scale, with a 110 px browser bar on top, so the take-px
 // crops in Promo.tsx frame it the same way they framed the real takes.
 import React from 'react';

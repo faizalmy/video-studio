@@ -10,5 +10,5 @@ Install: `python3 -m pip install -r requirements.txt` (plus ffmpeg; node and Rem
 - `voice.py` ElevenLabs v3 narration: `plan` (seconds and credits), `gen` (paid, needs `--yes`), `post` (breaths, junk, tails), `check`.
 - `whisper_check.py` voice take vs script: word diff, word count, wpm, word times json.
 - `stills.py` Remotion stills: frame lists, labelled contact sheet, zoom crops, render-twice pixel compare.
-- `captions.py` word-timed caption chunks (1-4 words, one key word) from Whisper words, a TTS alignment, or an srt.
+- `captions.py` word-timed caption chunks (1-4 words, prefer 2-4; one key word) from Whisper words, a TTS alignment, or an srt.
 - `check_cards.py` lint `cards/**/*.md` and rebuild `cards/INDEX.md`.

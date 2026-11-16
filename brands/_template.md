@@ -7,6 +7,8 @@ The skill reads it before any shot that shows the brand and never invents what i
 - **Site:** <https://...>
 - **Verbatim text sources:** <pages the skill may quote word for word: homepage h1, subline, page title>
 - **Allowed lines:** <the exact taglines, copied, one per line>
+- **Call to action:** <the close line, copied from the brand's own pages; the install command and its public
+  docs page, or "none">
 - **Never say:** <words, claims or competitor names to avoid>
 
 ## Look
@@ -14,6 +16,12 @@ The skill reads it before any shot that shows the brand and never invents what i
 - **Type:** <family, weights, tracking; font file path if self-hosted>
 - **Radius, grain, theme:** <e.g. radius 12, fine grain behind UI, dark default>
 - **Logo:** <file paths (SVG), construction notes, the lead element if any>
+
+## Captions
+- **Face and weight:** <family and weight for Short captions; default the brand's text face, heavy>
+- **Ink and stroke:** <caption colour and its edge, e.g. white with a dark stroke at 5% of the type size>
+- **Key word:** <colour or tonal step for the one marked word per line>
+- **Theme:** <light or dark captions, and which footage each suits>
 
 ## Product
 - **Where to capture:** <URLs or local routes; dark/light switch>

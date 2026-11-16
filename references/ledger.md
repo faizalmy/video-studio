@@ -22,7 +22,9 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 6. **Trials go in a duplicate composition.** The approved composition stays pixel-identical; prove it with
    a still before and after. "Fix all" or "remove X" goes straight to the main one. (H6)
 7. **Real UI, real geometry.** Show the product's real screens, captured from the real page. Measurements,
-   sizes and callouts come from real DOM boxes, never eyeballed. (H7)
+   sizes and callouts come from real DOM boxes, never eyeballed. When no capture exists yet, drawn placeholder
+   UI is allowed for a draft or when the user asks: kept clearly plain, and replaced by the real capture
+   before publishing. (H7)
 8. **Frames the user names get rendered before you change them.** "Remove 3150" means: still frame 3150,
    name the shot, then edit. (H8)
 9. **Re-renders keep the file name and overwrite.** No v2 copies, no archive pile. Bump a version only when
@@ -36,7 +38,8 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
   *Scope:* promo, short. *Learned:* 2026-10, porting a dense UI ad. *Why:* moves without a result read as
   decoration.
 - **M2** Hold after every big move; a settled frame needs at least 1 beat before the next change, and a
-  block or screen at least 3 beats (2 action, 1 hold) to be read. *Scope:* all. *Learned:* 2026-11.
+  block or screen at least 3 beats (2 action, 1 hold) to be read. In voice-led cuts with no music grid, holds
+  are in seconds: 1 beat is about 0.5 s. *Scope:* all. *Learned:* 2026-11.
   *Why:* "I could not see the block. Too fast." on half-beat cuts.
 - **M3** When unsure, slower. A 60 s brand film at full music tempo felt too fast; half time (one story beat =
   two music beats) was right. Cutting it to 39 s was too fast and stretching to 93 s too slow; ~60 s held.
@@ -120,7 +123,8 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 - **V1** Regenerate a whole beat, never splice a re-generated sentence into a take: each call is a separate
   performance and the patch sounds like another voice. *Scope:* all. *Learned:* 2026-09.
 - **V2** Generate warm: send the previous beat's last sentence as a primer in the same call, then cut it off.
-  Cold starts sound like a different speaker. *Scope:* all. *Learned:* 2026-10.
+  Cold starts sound like a different speaker. Applies to multi-beat voice; a Short voiced in one call has no
+  previous beat and no primer. *Scope:* all. *Learned:* 2026-10.
 - **V3** Verify every take with Whisper against the script, and also by ear: a word can transcribe right and
   still sound wrong. *Scope:* all. *Learned:* 2026-09/10.
 - **V4** Fix a mispronounced brand word with IPA or a respelling from the brand file; if it fails twice,
@@ -148,15 +152,18 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
   *Scope:* short. *Learned:* 2026-10/11.
 - **W5** On-screen titles name the UI type ("Dashboard"), not the product's internal block name. *Scope:*
   reel, short. *Learned:* 2026-11.
-- **W6** Every command shown on screen comes from public docs, and the doc page is shown. *Scope:* guide.
-  *Learned:* 2026-09.
+- **W6** Every command shown on screen comes from public docs; a guide also shows the doc page. Show an install
+  command only when the product has one. *Scope:* all (any format that shows a command). *Learned:* 2026-09.
 - **W7** No em dashes in on-screen text or captions. *Scope:* all.
 
 ## Captions (K)
 
 - **K1** Shorts: big heavy white sans (about 104-128 px on 1080 wide), one line or two balanced lines,
-  centred, placed at the emptiest height of the frame (usually ~80% down), one key word marked. *Scope:*
-  short. *Learned:* 2026-10. *Replaces:* a fixed lower-third spot.
+  centred, placed at the emptiest height chosen inside the L4 safe area (usually its lower band, about
+  y 1250-1440), one key word marked. Face and colours come from the brand file's Captions section; these
+  are defaults only when it is silent. The frame 0 hook is its own title line; captions start with the voice.
+  *Scope:* short. *Learned:* 2026-10. *Replaces:* a fixed lower-third spot, then a spot ~80% down that fell
+  outside the safe area.
 - **K2** Promos and brand films carry no captions; the voice or the music carries it. *Scope:* promo,
   brand-film. *Learned:* 2026-10.
 - **K3** Reels and showcases: no running captions; a short title or slate only. Guides: subtitles as a file
@@ -171,7 +178,8 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 - **P3** Only pitch a Short you can defend: would a scroller stop, would a non-expert get it in 2 s, does it
   repeat a format already posted? *Scope:* short. *Learned:* 2026-10.
 - **P4** Script from real reference videos: watch the whole reference at 1 fps, read full transcripts, map
-  every move, then write your own lines on those moves. Never copy their sentences. *Scope:* all.
+  every move, then write your own lines on those moves. Never copy their sentences. If web research is not
+  available, say so and ask the user for reference links; never skip the step. *Scope:* all.
   *Learned:* 2026-10.
 - **P5** Take a reference's language (motion, pacing, energy), never its content, palette or copy.
   *Scope:* all.
@@ -185,7 +193,9 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
   *Learned:* 2026-10.
 - **L3** Grain sits behind the UI, never over text. *Scope:* all.
 - **L4** Text meant to be read is at least ~5% of frame height (captions) or ~3% (secondary), measured in
-  final pixels; vertical video keeps it inside the platform safe zone. *Scope:* all. *Source:* shotcraft Q11.
+  final pixels. Vertical video keeps all text and key UI inside the safe area, defined here once: on
+  1080x1920, y 220-1440 and x 140-940, which clears every platform's own overlays when cross-posting (scale
+  it for other sizes). Check it on a still scaled to 360 px wide. *Scope:* all. *Source:* shotcraft Q11.
 - **L5** No glow, bloom, saturated accent splash or gradient-filled type; emphasis is a tonal shift.
   *Scope:* all. *Source:* `taste.md`.
 - **L6** Centred means verified centred (zoom the still), and nothing readable is clipped by a crop, mask or

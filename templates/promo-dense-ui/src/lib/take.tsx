@@ -1,7 +1,7 @@
 // Take framing: the camera language of the promo. A crop (in take px, 3840x2410) is scaled to cover the frame;
 // it can travel (macro to full), push, land as a floating window or grow to full bleed, wash in and out, and whip.
 // The placeholder screens stand in for live takes: to use a real take, render
-// <Html5Video src={staticFile(`take/${name}.mp4`)} trimBefore={Math.round(at * fps)} playbackRate={rate} muted />
+// <OffthreadVideo src={staticFile(`take/${name}.mp4`)} trimBefore={Math.round(at * fps)} playbackRate={rate} muted />
 // in place of <ScreenBase> below (same left/top/width/height).
 import React, { useId } from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';

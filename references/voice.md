@@ -43,7 +43,8 @@ Build the text:
 
 ## 3. Warm primer (V2)
 
-A cold call opens like a different speaker. Every beat after the first goes warm:
+A cold call opens like a different speaker. Every beat after the first goes warm. This applies to multi-beat
+voice; a Short voiced in one call has no previous beat and no primer.
 
 1. Take the previous beat's last sentence (the last two if the last has under 6 words).
 2. Send `tag + primer + " " + beat + " ..."` in ONE call.

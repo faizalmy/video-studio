@@ -23,9 +23,10 @@ the very UI the Short is about. One word per chunk, the word the line is about, 
 - `scripts/captions.py` turns word times into chunks: break at punctuation, a phrase over 4 words splits in half, a
   lone word joins the chunk before it, at most one key word per chunk. A chunk shows until the next one when the gap
   is under 12 frames, else 8 frames past its last word.
-- **lifeline**: `top`, the emptiest height of the real frame, measured: render 3-5 stills, slide a caption-height band
-  down the safe column, score how busy each band is, take the calmest (prefer about 80% down on a tie). Keep it for
-  the whole shot; move only on a cut.
+- **lifeline**: `top`, the emptiest height inside the L4 safe area (y 220-1440, x 140-940 on 1080x1920), measured:
+  render 3-5 stills, slide a caption-height band down the safe area, score how busy each band is, take the calmest
+  (prefer its lower band, about y 1250-1440, on a tie). Keep it for the whole shot; move only on a cut.
+- The frame 0 hook is a separate title line; the caption track starts with the voice.
 - `CaptionTrack` shows the current chunk centred between gutters with balanced wrapping; it rises 10 px over 6
   frames and is fully opaque from its first frame (no fade-in).
 - Legibility: a dark stroke at 5% of the type size, painted under the fill.
@@ -35,11 +36,11 @@ the very UI the Short is about. One word per chunk, the word the line is about, 
 |---|---|---|
 | `size` | 112 px on 1080 wide (104-128) | under ~5% of frame height fails phones (L4) |
 | weight / leading | 800, 1.05, tracking -0.01 em | lighter weights vanish over busy UI |
-| `gutter` | 80 px each side | narrower runs into the platform's own buttons |
+| `gutter` | 140 px each side (the safe area's x 140-940) | narrower runs into the platform's own buttons |
 | `stroke` | 5% of size, rgba(0, 0, 0, 0.55) | heavier reads as a meme caption |
-| `keyColor` | a tonal step (default #d9d9d9) | a saturated colour only when the profile asks for it |
+| `keyColor` | the brand file's Captions key word; else a tonal step (default #d9d9d9) | a saturated colour only when the brand or profile asks for it |
 | rise | 10 px over 6 f | a fade-in hides the first word (H3) |
-| chunk | up to 4 words, one or two lines | three lines cover the shot |
+| chunk | 1-4 words, prefer 2-4, one or two lines | three lines cover the shot |
 
 ## Sound
 None.

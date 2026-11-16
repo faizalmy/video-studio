@@ -2,9 +2,9 @@
 name: pointer-press
 one-liner: a drawn arrow cursor glides between keyed points and dips on each click, growing one soft tonal ring from its tip
 use-when: a guide, Short or showcase step where a click must be seen and land on its word
-formats: [guide, short, showcase, promo]
+formats: [guide, short, showcase, promo, reel]
 engine: remotion
-beat-synced: no
+beat-synced: optional
 duration: glides between keys; press 8 frames; ring 16 frames
 energy: low
 verdict: approved

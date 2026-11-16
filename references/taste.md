@@ -96,7 +96,8 @@ Use none of these by reflex. Pick what this brand and this format need, and make
 - **Creative, not realistic.** When the brief says creative or bold, choose one authored medium and hold it
   (a print look, one illustration style, a single lit material). Stock realism reads as the opposite.
 - **The real product, populated.** Real captured screens at real density beat any mock (H7, L2). Demo data in
-  them stays background (H5).
+  them stays background (H5). With no capture yet, drawn placeholder UI is allowed for a draft or when the user
+  asks: clearly plain, and replaced by the real capture before publishing (H7).
 - **Specifics.** Real marks, real UI, real words from the brand file. Never a fake logo or customer.
 - **A heartbeat.** Dead-looking is a fail on its own (M11). Every phrase gets a visible action; holds still
   carry life (a slow drift, a kick bump where allowed, B5). Calm is a style; empty is a miss.
@@ -104,7 +105,7 @@ Use none of these by reflex. Pick what this brand and this format need, and make
 ## Video-only rules
 
 - One move per fragment, and one strong hit per big move (M1, S1).
-- Text people must read is big enough on a phone: check a still scaled to 480 px wide (shotcraft Q11 sets a
+- Text people must read is big enough on a phone: check a still scaled to 360 px wide (shotcraft Q11 sets a
   floor of about 5% of frame height for captions; Shorts captions are larger, K1). Text that is only
   texture is visibly softened; there is no "meant to be read but too small".
 - Marks stay flat: no extruded spin, no wireframe logo (C4).

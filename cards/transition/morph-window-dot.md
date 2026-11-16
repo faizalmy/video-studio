@@ -22,11 +22,12 @@ viewer follows one object instead of a series of cuts, so the reel reads as a si
 
 ## Core motion
 
-- `Win` takes keyframes `ts` (frames) and one value per keyframe for width, height, radius and centre y; all eased with
+- `Win` takes keyframes `ts` (frames) and one value per keyframe for width, height, radius and centre x and y (both
+  default to the frame centre; set `cx` to open from an off-centre point); all eased with
   **lifeline** `bezier(0.83, 0, 0.17, 1)` (leaves fast, settles softly).
 - Usual keys: `ts = [0, beat(1), L - beat(1), L]`, `w/h = [18, card, card, 18]`, `r = [9, 28, 28, 9]`.
-- Under `dotBelow = 150` px (the smaller side) the content fades into a solid ink fill, linear from 150 to 18 px, so a
-  tiny window reads as a mark, not a crumb of UI.
+- Under `dotBelow = 150` px (the smaller side) the content fades into a solid ink fill, linear from 150 px to `dotSize`
+  (18 px by default; set it to your dot's keyframe size so the dot lands solid), so a tiny window reads as a mark.
 - The content stays laid out at full frame size and is cropped by the window, never squeezed.
 - Optional edge: a self-coloured 1 px ring plus a `0 2px 6px` shadow at 0.07, fading out as the window becomes a dot.
 - Content leaves half a beat before a window closes, so the shrinking window never crops a word.
@@ -36,7 +37,7 @@ viewer follows one object instead of a series of cuts, so the reel reads as a si
 | Param | Value | Feel when you change it |
 |---|---|---|
 | ease | `0.83, 0, 0.17, 1` | a plain ease-out looks like a zoom; linear looks like a slideshow |
-| dot | 18 px, radius 9 | bigger reads as a button; smaller vanishes on a phone |
+| dot (`dotSize`) | 18 px, radius 9 | bigger reads as a button; smaller vanishes on a phone; keep `dotSize` equal to it |
 | `dotBelow` | 150 px | lower shows mush inside a tiny window; higher turns the window solid too early |
 | open / close | 1 beat each | half a beat snaps, 2 beats drags the reel |
 | shapes seen | card 960 x 1400 r 44, circle 860 r 430, full bleed r 0 | |

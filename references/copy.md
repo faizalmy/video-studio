@@ -34,7 +34,8 @@ reuse a hook formula across videos: a cost hook ("X takes weeks to build") becam
 
 **On-screen titles name the UI type (W5):** "Dashboard", "Data grid", not the product's internal block name.
 
-**Commands come from public docs (W6),** and the doc page is shown on screen.
+**Commands come from public docs (W6)** in every format that shows one; a guide also shows the doc page. Show an
+install command only when the product has one.
 
 **No em dashes (W7)** in on-screen text, captions or narration scripts. Use a colon, a full stop or a comma.
 
@@ -54,8 +55,8 @@ reuse a hook formula across videos: a cost hook ("X takes weeks to build") becam
   palette, headline or product shot.
 
 A how-to Short that only lists steps gives no reason to care. The shape that held: a hook from the footage, short
-step lines (one per on-screen step), and a close on the viewer's benefit (for example that the code is theirs to
-change). Vary the wording of every line from Short to Short.
+step lines (one per on-screen step), and a close that is the brand file's call to action. A context line comes
+from a source the brand file lists (H4). Vary the wording of every line from Short to Short.
 
 ## Writing from reference videos (P4)
 
@@ -70,12 +71,14 @@ A script invented from nothing drifts into made-up structure and claims. Anchor 
 4. Write your own line on each move, from your product's own facts. Never copy a sentence.
 5. Match their length. List the references in the plan.
 
+If web research is not available, say so and ask the user for 2-3 reference links; never skip this step.
+
 ## Sizing words to time
 
 - Narration: about 155 words per minute (V7). `words = seconds * 155 / 60`.
 - Every phrase gets a visible action (M11); one move per fragment, about 2 s (M1).
 - More than ~1 s of action with nothing said: rewrite the line to describe the action as it happens (V8).
-- A Short caption chunk: 2-4 words (`captions.md`).
+- A Short caption chunk: 1-4 words, prefer 2-4 (`captions.md`).
 - An on-screen title: one or two lines, never a tall stack.
 
 ## Voice-only spellings
@@ -95,9 +98,10 @@ Run every line of the script through this. Fix, then ask for the yes.
 - [ ] No reference to other videos, episodes, "this time" or "next time" (W2).
 - [ ] Counts are rounded down and checked at the public source today (W3).
 - [ ] The hook states what the footage proves, and its formula is not one already used (W4).
-- [ ] Titles name the UI type (W5); every command shown has its doc page (W6).
+- [ ] Titles name the UI type (W5); every command shown comes from public docs, an install command only if the
+  product has one (W6).
 - [ ] No em dashes (W7).
-- [ ] Each beat's word count fits its length at ~155 wpm (V7), and no action runs over 1 s unspoken (V8).
+- [ ] Each beat's word count fits its length at ~155 wpm (V7), and no action runs over about 1 s unspoken (V8).
 - [ ] Short: frame 0 shows the result with readable hook words (P1); the idea passes the three P3 questions.
 - [ ] Voice-only spellings and pronunciations are in the `TTS` list, from the brand file (V4).
 - [ ] The character count and credit cost are stated to the user.

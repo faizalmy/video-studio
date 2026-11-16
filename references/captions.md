@@ -10,11 +10,15 @@
 ## The Shorts spec (K1)
 
 - **Type:** big, heavy, white sans with a dark edge (outline or tight shadow), no plate. About **104-128 px on a
-  1080-wide frame**. Use the brand file's face; never a novelty display face.
+  1080-wide frame**. Face, ink, key word colour, stroke and light or dark theme come from the brand file's
+  Captions section; the white with a dark edge is the default only when it is silent. Never a novelty display face.
 - **Lines:** one line, or two balanced lines ("in less than / one minute"), never three. Centred.
-- **Chunk:** 2-4 words.
-- **Place:** the emptiest height of the frame, measured from the real frame (below). Often ~80% down; mid-frame or
-  top when the bottom is busy.
+- **Chunk:** 1-4 words, prefer 2-4.
+- **Place:** the emptiest height inside the safe area (ledger L4: y 220-1440, x 140-940 on 1080x1920), measured
+  from the real frame (below). Usually its lower band, about y 1250-1440 (two lines start higher so the bottom
+  stays at or above 1440); higher in the area when that band is busy.
+- **Hook:** the frame 0 hook is a short title line, a separate element from the caption track, sized to fit the
+  safe area at its own size. Captions start with the voice, not on frame 0.
 - **Key word:** one per line, marked as a tonal shift (below).
 - No em dashes (W7). Caption the script's words, never demo data on screen (H5).
 
@@ -88,18 +92,18 @@ A fixed lower-third spot was rejected; captions go where the frame is empty. Thi
 from real stills, not guessed:
 
 1. Render 3-5 stills across the shot (`scripts/stills.py`).
-2. Inside the safe column, slide a caption-height band down the frame and score how busy each band is (edge
-   density or pixel variance of the grayscale still).
-3. Take the band with the lowest score across all stills. Prefer ~80% down when scores tie.
+2. Inside the safe area (L4), slide a caption-height band down and score how busy each band is (edge density or
+   pixel variance of the grayscale still).
+3. Take the band with the lowest score across all stills. Prefer the lower band (about y 1250-1440) when scores tie.
 4. Keep that spot for the whole shot. Captions that jump between chunks read as broken; move only on a cut.
-5. When nothing is empty, use the low spot and keep the dark edge on the type.
+5. When nothing is empty, use the lower band of the safe area and keep the dark edge on the type.
 
 Stay clear of the platform's own overlays (title, buttons, progress bar): check where the target app draws them.
 
 ## Key word
 
 One key word per line, the word the line is about ("prompt", "chart", "yours"). The colour comes from the brand
-file or profile ("caption key word"). With nothing set, use a tonal step: a value much lighter or darker than the
+file's Captions section, or the profile. With nothing set, use a tonal step: a value much lighter or darker than the
 rest, a heavier weight, or the inverse bar used for the karaoke word. A bright yellow key word is a proven Shorts
 convention (it was approved on screen-led how-to Shorts); use it only when the profile asks for it, and then on
 exactly one word per line. Never a stray coloured word at the end of a tall line.

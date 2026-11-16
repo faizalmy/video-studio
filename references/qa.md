@@ -28,7 +28,7 @@ are where ghosting, flashes, hard panel edges and dropped holds hide.
 - every centred thing (mark in frame, number in circle, label in pill): crop tight, check both axes;
 - every edge near a crop, mask, clip-path or frame border, at the most extreme frame of the move;
 - body text in 3D or zoomed shots: are glyph edges sharp, or pixel blocks?
-- a phone check: scale a still to 480 px wide; can every line meant to be read still be read?
+- a phone check: scale a still to 360 px wide; can every line meant to be read still be read?
 
 ```bash
 npx remotion still <entry> <CompId> <scratch>/f.png --frame=<n>

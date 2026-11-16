@@ -8,10 +8,10 @@
     "render": "remotion render src/index.ts Film out/film.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.484",
+    "@remotion/cli": "4.0.540",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "remotion": "4.0.484"
+    "remotion": "4.0.540"
   },
   "devDependencies": {
     "@types/react": "19.2.17",

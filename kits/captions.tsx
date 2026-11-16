@@ -41,17 +41,18 @@ export const CAPTION_COLORS = { ink: '#151515', pending: '#a9aba7', key: '#15151
 export type CaptionChunk = { from: number; to: number; end: number; words: [string, boolean][] };
 
 // Big Shorts caption (ledger K1): reads the captions.py json, one chunk at a time, no fade-in (H3).
-// `keyColor` comes from the brand or profile; the default is a tonal step (darker ink), not a saturated splash.
+// Face, ink, keyColor and stroke come from the brand file's Captions section; these defaults apply only when it is silent.
+// The default keyColor is a tonal step, not a saturated splash.
 export const CaptionTrack: React.FC<{
   chunks: CaptionChunk[];
-  top: number; // px from the top: the emptiest height of the real frame
+  top: number; // px from the top: the emptiest height inside the L4 safe area (1080x1920: y 220-1440), usually its lower band ~1250-1440
   size?: number;
-  gutter?: number;
+  gutter?: number; // 140 keeps captions inside the safe area's x 140-940
   font?: string;
   ink?: string;
   keyColor?: string;
   stroke?: string; // outline for legibility over busy UI
-}> = ({ chunks, top, size = 112, gutter = 80, font = 'system-ui, sans-serif', ink = '#ffffff', keyColor = '#d9d9d9', stroke = 'rgba(0,0,0,0.55)' }) => {
+}> = ({ chunks, top, size = 112, gutter = 140, font = 'system-ui, sans-serif', ink = '#ffffff', keyColor = '#d9d9d9', stroke = 'rgba(0,0,0,0.55)' }) => {
   const t = useCurrentFrame();
   const cur = chunks.find((c) => t >= c.from && t < c.to);
   if (!cur) return null;

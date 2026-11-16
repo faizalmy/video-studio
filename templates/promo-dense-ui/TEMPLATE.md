@@ -62,7 +62,7 @@ Everything brand-specific is in `src/brand.ts`; fill it from your brand profile:
 | Voice | `public/voice/line-01.wav`..`line-14.wav`, update `VOICE` / `VOICE_LEN` in Promo.tsx; `audio.voice: true` |
 | Allowed sounds | `public/sfx/<name>.wav` per the `PEAK` table, measure each file's peak; `audio.sfx: true` |
 
-Product takes: replace `<ScreenBase>` in `lib/take.tsx` with an `Html5Video` of your take (the comment there shows
+Product takes: replace `<ScreenBase>` in `lib/take.tsx` with an `OffthreadVideo` of your take (the comment there shows
 the exact call), rename `TAKES`, and re-frame the take-px crops `C` in Promo.tsx on what each shot is about. For the
 wall and mosaic use stills of the same takes. Read the board's event-bar rects off a still of your take into
 `BOARD_BARS` so the streaks land on real targets. Rows in `SFX` with raw frame numbers were take events: re-map them.

@@ -51,6 +51,23 @@ A vertical music-led reel where every scene length is counted in beats. Two prov
 - A line starts once its card has landed, so it never shares the frame with the outgoing title.
 - Crops: each take crop puts a source point on the card centre; edges land in clean gaps (H7).
 
+## Outline: short reel (fill in, 8-15 s, about 16-30 beats at 120 BPM)
+
+| Slot | Beats | Job | Fill in |
+|---|---|---|---|
+| 1 Open | 4-6 | The product on frame 0, readable, composed (no empty stage) | UI type title (W5) or none |
+| 2 Moment one | 6-10 | One real interaction, held to read (M2) | take, crop keys |
+| 3 Moment two | 6-10 | A second, different interaction or the result | take, crop keys |
+| 4 Mark | 4-6 | End on the mark, settled | mark |
+
+- One transition language (M7); no install scene at this length.
+
+## No bed yet
+
+Build on a nominal BPM clock (for example 120 BPM at 30 fps: one beat = 15 frames) with every cut written as a
+beat number. When the bed arrives, refit with `scripts/beat_grid.py` and change only the BPM and the bed offset.
+The onset check (B1) waits for the bed: never call cuts on the beat before it.
+
 ## Rules that bind it
 
 - Beat: B1, B4 (a licensed bed, never spliced or re-cut to fit), M9 (every movement on the beat; typing as a

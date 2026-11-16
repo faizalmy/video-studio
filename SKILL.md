@@ -18,7 +18,8 @@ their personal working rules in their own profile. The skill never invents eithe
    - profile: `$VIDEO_STUDIO_HOME/profile.md` (default `~/.video-studio/profile.md`)
    - brand: `brand.md` in the video project, else `$VIDEO_STUDIO_HOME/brands/<brand>.md`
    If the brand file is missing and the video shows a brand, stop and offer to fill `brands/_template.md`
-   with the user. Never guess a logo, palette, tagline or font.
+   with the user. Never guess a logo, palette, tagline or font. If the user names the bundled example or asks
+   for a demo, `brands/example.md` may be the brand file. A missing profile means this skill's defaults; say so.
 3. The profile and brand win over this skill's defaults; the user's words in chat win over both.
 
 ## Step 2, pick the job
@@ -37,8 +38,8 @@ their personal working rules in their own profile. The skill never invents eithe
 | Review a cut, "find weak spots" | `references/qa.md` | clean-context subagent |
 | Render or export | `references/render.md` | only when asked this turn |
 
-Other engines only when the user asks: HyperFrames (load the `hyperframes` skill), screen recording plus
-an NLE (the user's own setup). `references/engines.md` says when each fits.
+Other engines only when the user asks: HyperFrames (load the `hyperframes` skill), the user's own editor
+for screen recordings (recorded takes still go into Remotion by default). `references/engines.md` says when each fits.
 
 ## Step 3, build
 

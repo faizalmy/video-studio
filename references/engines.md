@@ -8,8 +8,8 @@ For Remotion framework questions (APIs, render options, audio, captions, upgrade
 
 ## Remotion (default)
 
-Use for: Shorts built from captured UI, loop reels, release promos, logo-led brand films, UI showcases,
-narrated guides built from captures.
+Use for: Shorts built from captured UI or recorded screen takes, loop reels, release promos, logo-led brand
+films, UI showcases, narrated guides built from captures.
 - Why: frame-exact timing from code, beat grids as numbers, deterministic renders, real UI captured as
   layers, variants as compositions, Studio preview for review.
 - Templates and kits in this skill are Remotion. Copy them into the project; never import across projects.
@@ -26,9 +26,11 @@ Load the `hyperframes` skill and follow its render contract.
 
 ## Screen recording plus an editor (on request)
 
+- "I'll record the screen" still edits in Remotion: the takes are inputs (`kits/take.tsx`, the recorded-take
+  path in `formats/shorts.md`). Cut in the user's own editor only when the user asks for it.
 - When: the user records takes themselves (a live app, an agent session, a desktop tool), or the video is a
   long narrated walkthrough where real cursor timing matters more than layout control.
-- Route: record in the user's own setup, cut and place takes in their NLE. This skill gives pace, voice,
+- Route, when they ask for their editor: record in the user's own setup, cut and place takes in their NLE. This skill gives pace, voice,
   copy and QA rules; it does not drive the recorder. An optional companion skill for recorded screencasts
   may exist in the user's setup (`screencast-recording`); use it if present.
 - Never fake a recording with a mock UI, and never use recording where the reference is fully animated
@@ -67,5 +69,5 @@ Load the `video-shotcraft` skill.
 | "make a Short / reel / promo / brand film" | Remotion |
 | "film this page in 3D", "slow camera over the UI" | ui-camera-film |
 | "use HyperFrames" or an existing HyperFrames project | HyperFrames |
-| "I'll record it", agent session on camera | screen recording plus the user's editor |
+| "I'll record it", agent session on camera | Remotion with the takes as `TakeShot` inputs; the user's editor only if asked |
 | "do the <name> card from shotcraft" | video-shotcraft |
