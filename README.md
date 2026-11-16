@@ -29,6 +29,6 @@ Then ask Claude for "a 30 s release promo for <your-brand>" or "a Short showing 
 
 ## Status
 
-Work in progress. See `references/ledger.md` for the rules already captured.
+Status: 47 cards (31 approved or draft, 16 rejected), 18 kits, 8 templates, 9 scripts. Not yet validated by a full real-world rebuild.
 
 MIT licensed.

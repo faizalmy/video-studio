@@ -44,7 +44,7 @@ def as_list(v):
 def ledger_ids(root):
     p = os.path.join(root, "references", "ledger.md")
     t = open(p).read() if os.path.exists(p) else ""
-    return set(re.findall(r"\*\*([A-Z]+\d+)\*\*", t)) | set(re.findall(r"\(([A-Z]+\d+)\)", t))
+    return set(re.findall(r"\*\*([A-Z]+\d+[a-z]?)\*\*", t)) | set(re.findall(r"\(([A-Z]+\d+[a-z]?)\)", t))
 
 
 def lint(root):

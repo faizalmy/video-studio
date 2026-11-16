@@ -1,6 +1,6 @@
 // captions.tsx: KaraokeCaption, the spoken sentence shown in chunks of up to `chunk` words: the word being said sits on a
 // key bar, said words in ink, words still to come pale. Props: words (Whisper [word, start s, end s]), say (the script
-// line to display; aligned to the Whisper words), from (frame), top, size, colours. Card: karaoke-caption (captions.md).
+// line to display; aligned to the Whisper words), from (frame), top, size, colours. Cards: shorts-caption-empty-spot (CaptionTrack), karaoke variant in captions.md.
 // No fade-in: a new chunk rises 14 px into place but is fully opaque from its first frame.
 import React from 'react';
 import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';

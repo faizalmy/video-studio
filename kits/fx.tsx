@@ -1,7 +1,7 @@
 // fx.tsx: promo transitions. GlyphField (glyphs pop around a centre), Opener (a line builds word by word in brackets,
 // fragments scatter, a wall of stills drifts out of a wash and collapses into your `mark`), SendSpray (glyphs after a
 // send), Streaks (colour bars fly in smeared and settle on given slots), Mosaic (a still breaks into tiles on a dotted grid).
-// Cards: glyph-opener, send-spray, streak-settle, mosaic-break. Every "random" value is a hash of its index (deterministic).
+// Cards: screen-wall-collapse, send-wash (SendSpray), chips-to-streaks, mosaic-break. Every "random" value is a hash of its index (deterministic).
 import React from 'react';
 import { AbsoluteFill, Img, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, mix, ramp } from './polish';

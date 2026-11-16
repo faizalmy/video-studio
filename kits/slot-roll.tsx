@@ -1,6 +1,6 @@
 // slot-roll.tsx: Roll, a slot-style counter. Each digit column spins and lands on its digit, left to right, `gap` frames
 // apart, the last one on frame `end`; spinning starts `spin` frames before that, with a vertical speed blur.
-// Props: value, end, gap (an eighth note: clock.T / 2), spin (two beats: 2 * clock.T), spins. Card: slot-roll.
+// Props: value, end, gap (an eighth note: clock.T / 2), spin (two beats: 2 * clock.T), spins. Card: slot-counter.
 // A hidden "0" keeps each column on the text baseline, so commas, "+" and units line up. Set lineHeight on the parent.
 import React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';

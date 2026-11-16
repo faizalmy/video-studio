@@ -1,6 +1,6 @@
 // take.tsx: a recorded screen take as a shot. TakeShot crops the take to cover the frame, with a travelling crop, a slow
 // push, a floating window that grows to full bleed, a colour wash in or out, and a horizontal whip in or out.
-// Props: see TakeShot. Also exports washFilter, WashTint, WhipBlur. Cards: take-shot, wash-transition, whip-pan.
+// Props: see TakeShot. Also exports washFilter, WashTint, WhipBlur. Cards: send-wash, whip-macro-crop.
 // OffthreadVideo, not Html5Video: Html5Video seeks land on neighbouring frames in a render and the take jitters.
 import React, { useId } from 'react';
 import { OffthreadVideo, useCurrentFrame, useVideoConfig } from 'remotion';

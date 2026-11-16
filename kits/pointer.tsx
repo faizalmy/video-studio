@@ -1,6 +1,6 @@
 // pointer.tsx: Pointer, a plain arrow cursor gliding between keyed points with eased moves; each click dips it and grows
 // one soft tonal ring from the tip. Props: keys ([frame, x, y][], tip position in parent px), clicks (frames), from, to,
-// fill, rim. Card: pointer-glide. Drawn, never a screen crop (crops carry the page behind them).
+// fill, rim. Card: pointer-press. Drawn, never a screen crop (crops carry the page behind them).
 import React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
 

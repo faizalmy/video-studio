@@ -1,7 +1,7 @@
 // card-swing.tsx: swing(), a style for a panel (card, its label, its line as one) that swings in on rotateY from the
 // right, keeps a slight turn while held, and swings out to the left on the next beat. Props (args): frame, len (shot
 // frames), enter, exit, opts {half (frames each side of the cut, default 7), pivot [x, y], angle, travel}.
-// Card: card-swing. Put the panel in an AbsoluteFill with perspective (~1800) and transformStyle preserve-3d.
+// Card: card-swing-beat. Put the panel in an AbsoluteFill with perspective (~1800) and transformStyle preserve-3d.
 import type React from 'react';
 import { Easing, interpolate } from 'remotion';
 

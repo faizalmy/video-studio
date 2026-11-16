@@ -1,7 +1,7 @@
 // chat-composer.tsx: ChatComposer, a neutral chat app panel: a prompt types into the composer, the send button presses,
 // the prompt lands as a user bubble, then response rows arrive (tool rows tick done, a reply paragraph). Frame-driven.
 // Props: prompt, typeAt [start, end] (speed solved to fill it), sendAt, rows, width, height, placeholder, palette, font.
-// Card: chat-prompt-send. Generic on purpose: no vendor marks; pass your own `avatar` node if the brand allows one.
+// Card: chat-composer-send. Generic on purpose: no vendor marks; pass your own `avatar` node if the brand allows one.
 import React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
 

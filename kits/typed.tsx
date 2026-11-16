@@ -1,6 +1,6 @@
 // typed.tsx: Typed, text typing in at a steady rate. Give `end` and the speed is solved so the text fills start..end
 // exactly (two beats: end = start + 2 * clock.T); or give cps. Props: text, start, end, cps, caret, caretColor.
-// Card: typed-on-beat. Layout is reserved for the whole text, so wrapped lines never hop while typing.
+// Card: typed-span. Layout is reserved for the whole text, so wrapped lines never hop while typing.
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 

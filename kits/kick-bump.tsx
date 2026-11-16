@@ -1,6 +1,6 @@
 // kick-bump.tsx: the whole frame takes each kick as a small decaying scale pulse (1 + amount * (1 - phase)^3), and stays
 // dead still inside the holds you list. Props: clock (from makeClock), still ([from, to] story beats), until (story beat
-// the kick stops for good), amount (default 0.008). Card: kick-bump (brand films only, ledger B5).
+// the kick stops for good), amount (default 0.008). Card: kick-bump-hold (brand films only, ledger B5).
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import type { Clock } from './clock';
