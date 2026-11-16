@@ -82,7 +82,7 @@ for name, (src, tail, db) in PICKS.items():
     with wave.open(f"final/{name}.wav", "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
-    meta[name] = {"seconds": round(len(a) / SR, 3), "peak": round(float(np.argmax(np.abs(a).max(1)) / SR), 3)}
+    meta[name] = {"length": round(len(a) / SR, 3), "peak_s": round(float(np.argmax(np.abs(a).max(1)) / SR), 3)}
 json.dump(meta, open("final/meta.json", "w"), indent=1)
 ```
 
@@ -91,7 +91,7 @@ json.dump(meta, open("final/meta.json", "w"), indent=1)
 The ear hears the peak, not the file start. A riser peaks at its end; a whoosh peaks in its middle.
 
 ```
-from = hitFrame - peakSeconds * fps - outputOffsetFrames
+from = hitFrame - peak_s * fps - outputOffsetFrames
 ```
 
 ```tsx
@@ -102,9 +102,9 @@ const HITS: Hit[] = [["impact", beat(16), 0.9], ["rim", at.detail + beat(2), 0.5
 
 export const Sfx: React.FC = () => <>
   {HITS.map(([name, hit, volume], i) => {
-    const from = Math.round(hit - meta[name].peak * FPS - OUTPUT_OFFSET_F);
+    const from = Math.round(hit - meta[name].peak_s * FPS - OUTPUT_OFFSET_F);
     return (
-      <Sequence key={i} from={from} durationInFrames={Math.ceil(meta[name].seconds * FPS) + 2}>
+      <Sequence key={i} from={from} durationInFrames={Math.ceil(meta[name].length * FPS) + 2}>
         <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
       </Sequence>
     );

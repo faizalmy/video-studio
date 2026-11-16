@@ -1,7 +1,8 @@
 # Voice: ElevenLabs v3, warm, checked
 
 Recipe for narration with ElevenLabs `eleven_v3` (the profile may name another provider; the checks still apply).
-`scripts/voice.py` wraps it: list (count credits), gen (paid), post (breaths, tails, junk cut, Whisper check).
+`scripts/voice.py` wraps it: plan (seconds and credits), gen (paid, needs `--yes`), post (breaths, tails, junk cut,
+Whisper check), check.
 The voice id, model and brand pronunciations come from the brand file and profile, never from this skill.
 
 ## 0. Before any call (H2)
@@ -46,8 +47,8 @@ A cold call opens like a different speaker. Every beat after the first goes warm
 
 1. Take the previous beat's last sentence (the last two if the last has under 6 words).
 2. Send `tag + primer + " " + beat + " ..."` in ONE call.
-3. Cut the primer off at the midpoint between its last character and the beat's first character, but never later
-   than 60 ms before the first character.
+3. Cut the primer off at the midpoint between its last character and the beat's first character, but no earlier
+   than 60 ms before the first character (so the cut never eats into a long gap's breath).
 
 ```python
 def last_sentence(say):
@@ -111,7 +112,7 @@ a = a[:cut]; f = int(0.04 * sr); a[-f:] *= np.linspace(1, 0, f)[:, None]
 `whisper-large-v3-turbo` and `word_timestamps=True`.
 
 ```bash
-uv run --python 3.12 --with "numpy<2.3" --with mlx-whisper python whisper_check.py beat.wav script.py
+uv run --python 3.12 --with "numpy<2.3" --with mlx-whisper python whisper_check.py beat.wav script.py --beat 3
 ```
 
 numba (under mlx_whisper) breaks on newer numpy; pin it in the run, do not touch the system numpy.

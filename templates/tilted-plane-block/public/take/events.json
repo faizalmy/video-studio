@@ -1,0 +1,135 @@
+[
+ {
+  "t": 2.4,
+  "kind": "hover",
+  "id": "hover-row-1",
+  "box": [
+   240,
+   936,
+   1200,
+   156
+  ]
+ },
+ {
+  "t": 3.8,
+  "kind": "hover",
+  "id": "hover-row-3",
+  "box": [
+   240,
+   1248,
+   1200,
+   156
+  ]
+ },
+ {
+  "t": 5.6,
+  "kind": "click",
+  "id": "menu-open",
+  "box": [
+   1440,
+   648,
+   660,
+   132
+  ]
+ },
+ {
+  "t": 7.2,
+  "kind": "click",
+  "id": "menu-pick",
+  "box": [
+   1476,
+   828,
+   588,
+   108
+  ]
+ },
+ {
+  "t": 9.2,
+  "kind": "click",
+  "id": "check-0",
+  "box": [
+   144,
+   834,
+   48,
+   48
+  ]
+ },
+ {
+  "t": 9.8,
+  "kind": "click",
+  "id": "check-1",
+  "box": [
+   144,
+   990,
+   48,
+   48
+  ]
+ },
+ {
+  "t": 10.4,
+  "kind": "click",
+  "id": "check-2",
+  "box": [
+   144,
+   1146,
+   48,
+   48
+  ]
+ },
+ {
+  "t": 11.6,
+  "kind": "hover",
+  "id": "hover-archive",
+  "box": [
+   2064,
+   2274,
+   288,
+   96
+  ]
+ },
+ {
+  "t": 12.8,
+  "kind": "key",
+  "id": "clear",
+  "key": "Escape"
+ },
+ {
+  "t": 14.0,
+  "kind": "click",
+  "id": "search",
+  "box": [
+   3120,
+   102,
+   720,
+   108
+  ]
+ },
+ {
+  "t": 14.3,
+  "kind": "type",
+  "id": "type",
+  "text": "status: open"
+ },
+ {
+  "t": 19.0,
+  "kind": "click",
+  "id": "open-row",
+  "box": [
+   240,
+   1404,
+   1200,
+   156
+  ]
+ },
+ {
+  "t": 22.6,
+  "kind": "click",
+  "id": "close-sheet",
+  "box": [
+   4152,
+   84,
+   84,
+   84
+  ]
+ }
+]

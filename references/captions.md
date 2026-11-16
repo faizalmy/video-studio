@@ -48,7 +48,8 @@ caps[-1]["to"] = caps[-1]["end"] + 12
 Matching script words to Whisper words: Whisper writes "forty-four" as `44` and may split "backend" into "back end".
 Match one word, two joined words, or a digit alias; keep the script's spelling on screen.
 
-`scripts/captions.py` produces this json from either a TTS alignment or a wav plus Whisper.
+`scripts/captions.py` produces this json from Whisper words, a TTS alignment, or an srt plus Whisper words.
+`kits/captions.tsx` `CaptionTrack` renders it; `KaraokeCaption` (below) reads raw Whisper words instead.
 
 ## Karaoke variant
 

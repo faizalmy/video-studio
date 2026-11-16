@@ -41,9 +41,9 @@ Extend the grid back over a quiet intro and check its onsets still fall on beats
 What to keep in the json (seconds as floats; round to frames only in the Remotion clock):
 
 ```json
-{"bpm": 120.0, "t0": 0.512, "beat": 0.5, "bars": [0.512, 2.512],
+{"bpm": 120.0, "t0": 0.512, "beat_s": 0.5, "bars": [0.512, 2.512],
  "hits": [{"t": 16.51, "s": 0.92, "k": "kick"}], "drop": {"t": 32.5, "beat": 64},
- "rms2s": [0.11, 0.12, 0.31], "bed_from_frames": 1950}
+ "rms2s": [0.11, 0.12, 0.31], "offset_frames": {"fps": 30, "beat0": 15, "drop": 975}}
 ```
 
 - **Hits:** band-pass the bed (kick ~40-160 Hz, snare body ~150-500 Hz plus 1-3 kHz) and read the onset strength

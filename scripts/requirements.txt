@@ -1,0 +1,9 @@
+# python3 -m pip install -r requirements.txt   (also needs ffmpeg on PATH; stills.py needs node + npx remotion)
+librosa>=0.10
+numpy<2.3        # numba (librosa, Whisper) breaks on newer numpy
+soundfile
+Pillow>=10.1
+requests
+# optional, for whisper_check.py, voice.py post/check, captions.py --audio:
+# mlx-whisper    # Apple silicon
+# openai-whisper # elsewhere

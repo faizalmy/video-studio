@@ -8,7 +8,7 @@ per film, never mix two in one cut (M7).
 | A Tilted-plane block showcase | 1920x1080, 60 fps | 40-60 s | `templates/tilted-plane-block` |
 | B 3D camera build film | 1920x1440, 60 fps | set per film in the scene file | camera-rig kit (no template yet) |
 | C Inspect overlay | 1920x1080, 30 fps | about 10 s, plus a still pair | `templates/inspect-overlay` |
-| D Cursor character film | 4K render at 24 or 30 fps | about 60 s | `templates/cursor-film` |
+| D Cursor character film | 1080x1920 at 60 fps (as approved; landscape optional) | about 60 s | `templates/cursor-film` |
 
 ## Shared rules
 
