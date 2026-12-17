@@ -4,6 +4,9 @@ numpy<2.3        # numba (librosa, Whisper) breaks on newer numpy
 soundfile
 Pillow>=10.1
 requests
-# optional, for whisper_check.py, voice.py post/check, captions.py --audio:
+# optional, for match_score.py and study_video.py (ffmpeg needs libx264 and libvpx-vp9):
+# opencv-python-headless
+# scikit-image   # match_score.py only
+# optional, for whisper_check.py, voice.py post/check, captions.py --audio, study_video.py speech:
 # mlx-whisper    # Apple silicon
 # openai-whisper # elsewhere

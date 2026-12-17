@@ -1,6 +1,6 @@
 ---
 name: video-studio
-description: Make short product videos in Remotion with taste - Shorts, loop reels, release promos, logo-led brand films, UI showcase films and narrated guides - from recipe cards, copy-in code kits, validated templates and a ledger of craft rules learned from real reviews (pace, beat-synced cuts, captions, voice, sound, render discipline, independent review). Brand-neutral; each user keeps their own brand profile outside the skill. Use when asked to make, edit, retime, review or plan a product video, Short, reel, promo, brand or logo film, UI showcase or narrated guide, to sync cuts to music, to pick or build a single motion move, to write or check narration and captions, or to review a cut for weak spots.
+description: Make short product videos in Remotion with taste - Shorts, loop reels, release promos, logo-led brand films, UI showcase films and narrated guides - from recipe cards, copy-in code kits, validated templates and a ledger of craft rules learned from real reviews (pace, beat-synced cuts, captions, voice, sound, render discipline, independent review). Brand-neutral; each user keeps their own brand profile outside the skill. Use when asked to make, edit, retime, review or plan a product video, Short, reel, promo, brand or logo film, UI showcase or narrated guide, to sync cuts to music, to pick or build a single motion move, to write or check narration and captions, to review a cut for weak spots, to learn the format or style of someone's videos, or to rebuild or match a reference shot (including 3D and Three.js looks) and compare it with the original.
 metadata:
   license: MIT
 ---
@@ -27,6 +27,11 @@ their personal working rules in their own profile. The skill never invents eithe
 | Job | Read | Engine |
 |---|---|---|
 | Short (how-to, list, result-first) | `references/formats/shorts.md`, `captions.md`, `copy.md` | Remotion |
+| Short in a named motion style ("like InsiderForce", kinetic explainer) | `references/styles/<style>.md`, then the Short row | Remotion |
+| Object explainer ("like Jesse Rurka", 3D explainer, every line a thing on screen) | `references/formats/object-explainer.md`, then `references/styles/object-handoff.md`, `kits/object-handoff.tsx`, `kits/stage-3d.tsx`, `captions.md` | Remotion, `@remotion/three` for depth |
+| "How could this line look?", more visual variety, show the inside, the parts, the size | `references/visual-traits.md`, then the card it names; `kits/stage-3d-looks.tsx` for 3D | Remotion, `@remotion/three` |
+| Learn a format or style from someone's videos | `references/study-a-video.md` + `scripts/study_video.py` | none, reading only |
+| Rebuild or match a reference shot, "compare it with the original" | `references/reference-match.md` + `scripts/match_score.py`; measured looks in `references/styles/` | Remotion, `@remotion/three` for 3D |
 | Loop reel, beat-cut reel | `references/formats/reels.md`, `beat-sync.md` | Remotion |
 | Release promo | `references/formats/promos.md`, `beat-sync.md`, `sound.md` | Remotion |
 | Logo-led brand film | `references/formats/brand-films.md`, `beat-sync.md` | Remotion |
@@ -58,9 +63,9 @@ for screen recordings (recorded takes still go into Remotion by default). `refer
 | Path | What |
 |---|---|
 | `references/ledger.md` | every rule: ID, rule, scope, date learned, why, what it replaced |
-| `references/` | taste, motion, beat sync, sound, voice, captions, copy, render, QA, engines, formats |
+| `references/` | taste, visual traits (ways to show a thing), motion, beat sync, sound, voice, captions, copy, render, QA, reference match, engines, formats, styles (measured motion languages of reference channels) |
 | `cards/` | one motion move per card: intent, core motion, parameters, traps, kit path; `rejected/` holds moves that failed review |
 | `kits/` | copy-in Remotion code: beat clock, easing, shots, transitions, captions |
 | `templates/` | whole approved edits to copy, each with `TEMPLATE.md` |
-| `scripts/` | beat grid, onset check, voice, Whisper check, stills, captions, sfx finalize and pin, card lint |
+| `scripts/` | beat grid, onset check, voice, Whisper check, stills, captions, sfx finalize and pin, study a video, reference match score, card lint |
 | `brands/_template.md`, `profile/_template.md` | forms the user copies to `~/.video-studio/` |

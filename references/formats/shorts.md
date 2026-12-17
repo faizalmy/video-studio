@@ -133,6 +133,8 @@ user's profile asks for.
 
 - `templates/list-short` (list Short; its voice clock and capture scrub also serve a how-to Short).
 - `templates/layer-explainer` (a layered-panel look, when the Short teaches one UI idea).
+- Motion styles: `references/styles/kinetic-explainer.md` (word build on a flat surface, card rise, edge pills, icon pop, four exits);
+  `references/styles/object-handoff.md` (every line a thing on one dark stage, see `formats/object-explainer.md`).
 - Cards: `shorts-caption-empty-spot`, `spoken-word-highlight`, `voice-word-build`, `fanned-deck`,
   `sharpen-words`, `follow-cam`.
 

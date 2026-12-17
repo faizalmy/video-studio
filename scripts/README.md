@@ -11,4 +11,6 @@ Install: `python3 -m pip install -r requirements.txt` (plus ffmpeg; node and Rem
 - `whisper_check.py` voice take vs script: word diff, word count, wpm, word times json.
 - `stills.py` Remotion stills: frame lists, labelled contact sheet, zoom crops, render-twice pixel compare.
 - `captions.py` word-timed caption chunks (1-4 words, prefer 2-4; one key word) from Whisper words, a TTS alignment, or an srt.
+- `match_score.py` rebuilt shot vs its reference, every frame: SSIM with and without blur, compression ceiling, event timing, worst frames, side-by-side video.
+- `study_video.py` reference video to contact sheets, transcript, pace, motion, colour and loudness numbers; run it on your own render too and compare.
 - `check_cards.py` lint `cards/**/*.md` and rebuild `cards/INDEX.md`.

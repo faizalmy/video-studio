@@ -21,14 +21,14 @@ Then ask Claude for "a 30 s release promo for <your-brand>" or "a Short showing 
 ## Layout
 
 - `SKILL.md` the router Claude follows
-- `references/` ledger, taste, motion, beat sync, sound, voice, captions, copy, render, QA, formats
+- `references/` ledger, taste, motion, beat sync, sound, voice, captions, copy, render, QA, reference match, visual traits, formats, styles
 - `cards/` motion moves; `cards/rejected/` moves that failed review
 - `kits/`, `templates/` Remotion code to copy into a project
-- `scripts/` beat grid, onset check, voice, Whisper check, stills, captions
+- `scripts/` beat grid, onset check, voice, Whisper check, stills, captions, study a video, reference match score
 - `brands/`, `profile/` forms you fill in once
 
 ## Status
 
-Status: 47 cards (31 approved or draft, 16 rejected), 18 kits, 8 templates, 9 scripts. Not yet validated by a full real-world rebuild.
+Status: 54 cards (38 approved or draft, 16 rejected), 21 kits, 8 templates, 11 scripts. Not yet validated by a full real-world rebuild.
 
 MIT licensed.

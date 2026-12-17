@@ -68,6 +68,8 @@ edit history. Paste and fill the `<...>`:
 >    `<skill>/references/qa.md`.
 > 3. Return at most 10 weak spots, most severe first. For each: frame range, what a viewer sees, why it
 >    hurts, which rule it breaks (if any), and one concrete fix in terms of the code (shot, constant, file).
+> 3b. For anything that explains how a real thing works: list every claim the pictures, labels and numbers make that is
+>    wrong or misleading (wrong part named, light going where it cannot go, a size that counts up), and what is right.
 > 4. Then a short "don't touch" list: the moments that work best, with frames.
 > 5. Say what stills cannot show: motion feel, easing, sound, sync by ear.
 >

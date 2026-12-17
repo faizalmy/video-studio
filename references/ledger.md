@@ -197,9 +197,32 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
   1080x1920, y 220-1440 and x 140-940, which clears every platform's own overlays when cross-posting (scale
   it for other sizes). Check it on a still scaled to 360 px wide. *Scope:* all. *Source:* shotcraft Q11.
 - **L5** No glow, bloom, saturated accent splash or gradient-filled type; emphasis is a tonal shift.
-  *Scope:* all. *Source:* `taste.md`.
+  *Scope:* all. *Source:* `taste.md`. *Exception (2026-12-17):* the object hand-off style, at the user's request: one
+  strong accent and short light on live things only, as in `styles/object-handoff.md`, Colour and Light. Gradient type,
+  halos behind objects and glowing cards stay out there too.
 - **L6** Centred means verified centred (zoom the still), and nothing readable is clipped by a crop, mask or
   frame edge. *Scope:* all. *Source:* `taste.md`.
+
+## Reference match (X)
+
+How to do it: `reference-match.md`. These come from one measured rebuild, not from a reviewed cut yet.
+
+- **X1** Asked to match a reference, "same" is the bar, not "inspired by". Hand over a side-by-side and scores next
+  to a compression ceiling, and say plainly whether it is identical. *Scope:* all. *Learned:* 2026-12.
+  *Why:* a close-looking rebuild with no comparison cannot be judged.
+- **X2** Score the delivered video file on every frame, with and without blur. *Scope:* all. *Learned:* 2026-12.
+  *Why:* the blurred score alone looked finished (0.979) while fine detail was not (0.914).
+- **X3** Measure before adjusting, and never present a fitted number as a check; test on frames left out of the fit.
+  *Scope:* all. *Learned:* 2026-12.
+- **X4** Look for the rule behind a motion (a size, a gap, a count) before keyframing it. *Scope:* all.
+  *Learned:* 2026-12. *Why:* labels that seemed to fade were switching on at a 16 px gap.
+- **X5** Stop at the detail the reference's compression kept; list what still differs instead of guessing it.
+  *Scope:* all. *Learned:* 2026-12.
+- **X6** An exact rebuild is a private test. What gets published uses the user's own page, copy and palette (P5).
+  *Scope:* all. *Learned:* 2026-12.
+- **X7** A style read off a reference is a guess until a few seconds of it are rebuilt and compared. Then test it on an
+  unrelated topic before calling it reusable. *Scope:* all. *Learned:* 2026-12. *Why:* a rebuild corrected four values
+  that careful frame reading had got wrong, and the topic test found missing rules and a script crash.
 
 ## Process (R)
 

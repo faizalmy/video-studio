@@ -16,7 +16,7 @@ when nothing on the list below is in it. Avoiding tells is the floor. A point of
 **Light and colour**
 - **Glow and bloom.** A soft halo behind the logo, a blurred copy of a card's own shape behind it, a radial
   bloom in a corner of a dark frame, a glow clipped flat by the frame edge. Cut it. If an object needs light,
-  give it one directional source with real falloff, or none.
+  give it one directional source with real falloff, or none. One style has a scoped exception: see L5.
 - **Glints on everything.** A sheen sweep on every card as it lands. At most one light pass per shot, on the
   hero, clipped inside its own radius (shotcraft Q4).
 - **Saturated accent.** One loud brand-bright swatch on the key word, the dot, the button and the underline.
@@ -87,6 +87,8 @@ Use none of these by reflex. Pick what this brand and this format need, and make
   crafted camera move, a mark that travels the whole film, a bespoke rendered object). Every shot serves it.
 - **Atmosphere, not a flat fill.** The stage is an environment: a lit surface, a fine texture, a tone that
   shifts with the story. Not one flat colour behind boxes.
+- **One colour logic.** One sentence that says what colour means in this film ("only the product has colour", "blue is
+  outside, pink is inside"). Good-looking videos differ in everything else (`visual-traits.md`, judged by eye).
 - **Layered depth.** Foreground type or pointer, midground subject, background stage. Let one element cross
   a layer (a panel bleeding off the bottom, a card passing in front of the camera). Shallow depth of field
   on a tilted plane is approved for showcases (C3).
