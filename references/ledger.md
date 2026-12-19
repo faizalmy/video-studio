@@ -31,6 +31,11 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
    the user says the last one was published. (H9)
 10. **Check the reference's medium before planning.** A motion-graphics reference means a fully animated
     build, not a screen recording with overlays. (H10)
+11. **Three.js and WebGL render on the GPU.** A project with `@remotion/three` gets
+    `Config.setChromiumOpenGlRenderer("angle")` in `remotion.config.ts` before its first still, and any script
+    that calls `openBrowser`, `renderMedia` or `renderStill` passes `chromiumOptions: { gl: "angle" }` (the
+    config file does not reach scripts). Without it Chrome draws the scene in software: a 60 s reel took
+    about 3 h instead of minutes (40 frames: 115 s, then 12 s with angle, same picture). Learned Dec 2026. (H11)
 
 ## Pace and motion (M)
 

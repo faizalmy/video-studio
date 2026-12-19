@@ -12,6 +12,8 @@
 - **Re-renders keep the file name and overwrite** (H9). No `-v2`, no `-final`, no archive folder. Bump a
   version only when the user says the last file was published.
 - **Trials go in a duplicate composition** (H6). See "Variants" below.
+- **Three.js renders on the GPU** (H11). `remotion.config.ts` holds `Config.setChromiumOpenGlRenderer("angle")`,
+  and render scripts pass `chromiumOptions: { gl: "angle" }`. Time 40 frames once: minutes per 40 frames means software.
 
 ## Preview handover
 
