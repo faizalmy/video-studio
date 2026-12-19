@@ -118,6 +118,10 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 - **S8** Levels: music bed about 0.3 under voice (ducked to 0.5-0.55 between lines), about 0.6 with no voice.
   *Scope:* all. *Learned:* 2026-10.
 
+- **S9** With a voice, set levels by measurement above 200 Hz: voice about 9 to 10 dB over the music;
+  at 15 one user lost the music. Lower the effect that covers a word, not the whole bed. For a mix baked to one file; S8 is for
+  volumes set in Remotion. *Scope:* all. *Learned:* 2026-12. *Measured on one film, not yet reviewed by ear.*
+
 ## Voice (V)
 
 - **V1** Regenerate a whole beat, never splice a re-generated sentence into a take: each call is a separate
@@ -139,6 +143,14 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 - **V8** No dead air: more than ~1 s of action with nothing said means rewrite the line to describe the
   action as it happens. *Scope:* guide, short. *Learned:* 2026-10.
 
+- **V10** Add silence only inside a real pause, never where the voice runs on; the script that cuts must check it.
+  *Scope:* all. *Learned:* 2026-12. *Why:* "the quietest 10 ms" also exists in the middle of a phrase. A review caught one such
+  hole that Whisper and a click test had passed.
+- **V11** A "REGENERATE?" flag is a question, not a verdict: read the changed words before asking for a paid retake.
+  *Scope:* all. *Learned:* 2026-12. *Why:* numbers written as digits flagged a take with every word right.
+- **V12** A voice added to an animated film moves the film, not the voice: real word times in, pauses where the voice breathes,
+  moves started a little earlier (`voice.md`, section 8). *Scope:* short. *Learned:* 2026-12. *Done once, not yet reviewed.*
+
 ## Words on screen and in the voice (W)
 
 - **W1** Plain statements of fact. No rhetorical triples, no "exactly as it was", no opinion hooks, no scare
@@ -155,10 +167,13 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
 - **W6** Every command shown on screen comes from public docs; a guide also shows the doc page. Show an install
   command only when the product has one. *Scope:* all (any format that shows a command). *Learned:* 2026-09.
 - **W7** No em dashes in on-screen text or captions. *Scope:* all.
+- **W8** In a voiced Short, break up a long run of short sentences: join pairs with and, so or but, each half still one fact with
+  one picture. Narrows W1 for rhythm only. *Scope:* short. *Learned:* 2026-12. *Why:* nine short sentences in a row sounded
+  generated; the user approved the joined version.
 
 ## Captions (K)
 
-- **K1** Shorts: big heavy white sans (about 104-128 px on 1080 wide), one line or two balanced lines,
+- **K1** Shorts (style now K4): big captions (about 104-128 px on 1080 wide), one line or two balanced lines,
   centred, placed at the emptiest height chosen inside the L4 safe area (usually its lower band, about
   y 1250-1440), one key word marked. Face and colours come from the brand file's Captions section; these
   are defaults only when it is silent. The frame 0 hook is its own title line; captions start with the voice.
@@ -168,6 +183,13 @@ Scopes: `all`, `short`, `reel`, `promo`, `brand-film`, `showcase`, `guide`.
   brand-film. *Learned:* 2026-10.
 - **K3** Reels and showcases: no running captions; a short title or slate only. Guides: subtitles as a file
   (srt), not burned in, unless the profile says so. *Scope:* reel, showcase, guide. *Default, not yet reviewed.*
+- **K4** Every film with running captions uses the QR film's caption style: `WordCaptions` from
+  `kits/object-handoff.tsx` at its own defaults, Avenir Next, said words regular grey `#8a8a8a`, the word being
+  spoken bold white, the key word bold in the accent (lime `#c4fa41` unless the brand file names one) with its
+  glowing underline (`glow`, `stage` set). Never all-white heavy captions, never weights or colours overridden
+  to one value. Size 100 at top 300 as in the QR film; 92 or a regroup when a line passes 800 px. *Scope:* all.
+  *Learned:* 2026-12-18 (user, on an all-white Inter 800 reel: "caption color should not white", "check qr film",
+  "always use that caption style"). *Replaces:* K1's white heavy sans and any brand rule that kept key words white.
 
 ## Shorts strategy (P)
 

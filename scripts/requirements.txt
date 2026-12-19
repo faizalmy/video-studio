@@ -4,7 +4,8 @@ numpy<2.3        # numba (librosa, Whisper) breaks on newer numpy
 soundfile
 Pillow>=10.1
 requests
-# optional, for match_score.py and study_video.py (ffmpeg needs libx264 and libvpx-vp9):
+# optional, for match_score.py, study_video.py and trace_move.py (ffmpeg needs libx264 and libvpx-vp9;
+# trace_move.py ease also needs scipy, which librosa installs):
 # opencv-python-headless
 # scikit-image   # match_score.py only
 # optional, for whisper_check.py, voice.py post/check, captions.py --audio, study_video.py speech:

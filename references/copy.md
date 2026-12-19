@@ -104,6 +104,13 @@ Run every line of the script through this. Fix, then ask for the yes.
 - [ ] Each beat's word count fits its length at ~155 wpm (V7), and no action runs over about 1 s unspoken (V8).
 - [ ] Short: frame 0 shows the result with readable hook words (P1); the idea passes the three P3 questions.
 - [ ] Voice-only spellings and pronunciations are in the `TTS` list, from the brand file (V4).
+- [ ] Every number said matches what the film shows and the real thing behind it, and the sums a viewer can do work out.
+  (A script named a number of spares, then had it all fail at about half of that. Both were true, but it never said that one
+  repair uses two, so it looked wrong.)
+- [ ] A reader with no context got the words alone and said back what it means, what "it" and "they" point to, and what
+  does not add up.
+- [ ] Voiced Short: no long run of short sentences (W8). Join pairs with and, so or but, still one fact and one picture per half.
+- [ ] A film that is already animated: the script was tried on a copy of the project first (`voice.md`, section 8).
 - [ ] The character count and credit cost are stated to the user.
 
 ## Traps

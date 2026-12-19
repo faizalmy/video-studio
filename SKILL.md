@@ -30,7 +30,7 @@ their personal working rules in their own profile. The skill never invents eithe
 | Short in a named motion style ("like InsiderForce", kinetic explainer) | `references/styles/<style>.md`, then the Short row | Remotion |
 | Object explainer ("like Jesse Rurka", 3D explainer, every line a thing on screen) | `references/formats/object-explainer.md`, then `references/styles/object-handoff.md`, `kits/object-handoff.tsx`, `kits/stage-3d.tsx`, `captions.md` | Remotion, `@remotion/three` for depth |
 | "How could this line look?", more visual variety, show the inside, the parts, the size | `references/visual-traits.md`, then the card it names; `kits/stage-3d-looks.tsx` for 3D | Remotion, `@remotion/three` |
-| Learn a format or style from someone's videos | `references/study-a-video.md` + `scripts/study_video.py` | none, reading only |
+| Learn a format or style from someone's videos | `references/study-a-video.md` + `scripts/study_video.py`, `scripts/trace_move.py` | none, reading only |
 | Rebuild or match a reference shot, "compare it with the original" | `references/reference-match.md` + `scripts/match_score.py`; measured looks in `references/styles/` | Remotion, `@remotion/three` for 3D |
 | Loop reel, beat-cut reel | `references/formats/reels.md`, `beat-sync.md` | Remotion |
 | Release promo | `references/formats/promos.md`, `beat-sync.md`, `sound.md` | Remotion |
@@ -38,7 +38,7 @@ their personal working rules in their own profile. The skill never invents eithe
 | UI showcase (tilted plane, inspect overlay, 3D camera) | `references/formats/showcases.md` | Remotion |
 | Narrated guide or long video | `references/formats/guides.md`, `voice.md`, `copy.md` | Remotion; screen takes if the user records |
 | One move only ("make this swing") | `cards/INDEX.md`, then the card and its kit | Remotion |
-| Voice-over | `references/voice.md` + `scripts/voice.py` | ElevenLabs |
+| Voice-over; a voice for a film that is already animated | `references/voice.md` (section 8 for the second) + `scripts/voice.py` | ElevenLabs |
 | Music and sound effects | `references/sound.md`, `beat-sync.md` | user's own files |
 | Review a cut, "find weak spots" | `references/qa.md` | clean-context subagent |
 | Render or export | `references/render.md` | only when asked this turn |
@@ -67,5 +67,5 @@ for screen recordings (recorded takes still go into Remotion by default). `refer
 | `cards/` | one motion move per card: intent, core motion, parameters, traps, kit path; `rejected/` holds moves that failed review |
 | `kits/` | copy-in Remotion code: beat clock, easing, shots, transitions, captions |
 | `templates/` | whole approved edits to copy, each with `TEMPLATE.md` |
-| `scripts/` | beat grid, onset check, voice, Whisper check, stills, captions, sfx finalize and pin, study a video, reference match score, card lint |
+| `scripts/` | beat grid, onset check, voice, Whisper check, stills, captions, sfx finalize and pin, study a video, trace a move and name its curve, reference match score, card lint |
 | `brands/_template.md`, `profile/_template.md` | forms the user copies to `~/.video-studio/` |

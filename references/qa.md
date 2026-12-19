@@ -47,6 +47,11 @@ ffmpeg -v error -i <scratch>/a.png -f md5 - ; ffmpeg -v error -i <scratch>/b.png
 
 Pick frames inside motion, not only holds: a random seed or wall-clock timer shows up mid-move.
 
+**After a retime, two checks that cost seconds** (when motion is functions of the frame):
+- Print every story moment with the frames until the next one. A move longer than its gap is cut short; stills rarely show it.
+- For the camera and each main object, print the five biggest changes of speed from one frame to the next
+  (`|x[f] - 2*x[f-1] + x[f-2]|`). A landing belongs on that list. Anything else in view is a jump: still the frames around it.
+
 **Walk the lists.** Go through `taste.md`, the camera table and holds in `motion.md`, the hard rules in the
 ledger, and the defect list below. Name the frames checked for each. Fix, re-still, then hand over.
 

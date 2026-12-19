@@ -22,13 +22,87 @@ set is allowed. Generating or buying any audio is a paid call: ask first (H2).
 - A promo that was "too fast with too much sound" came back as a calm cut with fewer hits (M5). Fewer is the
   default fix.
 
+## Choosing the music (taste)
+
+Rank the evidence: what this user kept or turned down before, then the film itself, then videos they admire, then articles.
+1. **Look for their past choices first** (brand file, notes, earlier projects). One "use other music" from them beats any rule here.
+   Reuse a kept track exactly as it was kept, speed and pitch included: the raw file is a different track to their ear.
+2. **Say what the track must do** before searching: where it stays thin, where it opens up, where it stops. Then look for a track
+   that already does that, not a track that is merely nice.
+3. **Reject on numbers, choose by ear.** Measured on 14 well-made explainers and ads plus one reel, voice removed: 11-31% of the
+   energy sits at 300-1200 Hz, and cutting everything under 200 Hz costs 3-7 dB. A track that is nearly all sub bass, or nearly
+   mono, sounds full on headphones and empty on a phone. Our first pick lost 13 dB and was the worst of the set.
+   Most landed near 105-129 BPM, but the beat tracker leans to 120, so do not treat that as a rule.
+4. **Try it under the finished picture**, not alone. If the choice is open, send two or three clearly different styles with the same
+   effects, and say which you would pick. It saves rounds.
+5. **Check the licence covers this film**, and keep the credit line with the project when one is owed.
+
+Where working composers, editors and music libraries agree (a handful of articles, opinion, no tests): test against the picture early, leave silence, do not
+fill every gap, no lyrics under speech, and land the big sections on the big moments without matching everything. They disagree on
+style: some call the soaring launch track worn out, others still sell it.
+
+## A detail layer under the big hits
+
+When the user asks for more detail, do not add more hits. Keep the 8-12 big ones and put a second, much quieter layer under them.
+Tried on one 45 s film (11 big moments, about 240 small sounds); balance was measured, the user's verdict is not in yet.
+- **Levels, above 200 Hz:** small sounds about 3-9 dB under the music (average of a section), big hits from just over it to about 17 dB over it, the turning points the strongest.
+- **Runs are one gesture.** Seventy counted tiles become a light roll driven by the same timing function as the picture, with a
+  minimum gap (2-3 frames), two or three files in turn, and small changes of level and pitch.
+- **Only light, dry files in a fast run:** a card, a switch, a fingertip. Wood knocks, boxes and cracks at 15-30 a second were
+  labelled gunfire or firecrackers by a sound-recognition model. One low phone buzz under room noise was labelled a fart.
+- **Let the sound tell the story:** a scan ticks once per row and goes silent over the part it cannot read; things that mend rise in
+  pitch, things that break fall; the same event always uses the same file.
+- **Give each place its own air:** a faint room (a cafe, a quiet hum) that changes when the scene changes, plus a short echo that
+  matches. Around 8-13 dB under the music. Turn a room with voices down once there is a narrator.
+- **Place sounds left and right** from where the object is on screen, at about two thirds of the distance.
+- **Tune only what has a note.** Measure which effects hold one clear pitch (here a rim and a coin) and move those into the key.
+- **Hold the breath:** drop the music by about 11 dB after the worst moment and let the picture's own sounds play alone.
+- Remotion's `Audio` was not used for panning, echo or pitch; bake the layer to one file with a script that reads the same story moments as the picture, then
+  place that one file in the film. The picture does not change, so a new mix goes onto the finished video without rendering it again.
+
+## One uncut track can carry the story
+
+Our own method, tried on one film, first silent, then with a voice. The user picked the track; nobody has commented on the fit by ear. The reference that prompted it does not do
+this: its music changes on its own 8-bar grid (`styles/object-handoff.md`).
+- Pick a track that starts thin and gets its drums later. List its bars: where the drums enter, where they break, where they return.
+- Slide the whole track (never cut it) until the drums enter at the film's first big turn, then see where its own break falls.
+  In that film one start point put the drums, the break and the return within 10 frames of three turns of the story.
+- Fine-tune by a few frames so a beat lands on the biggest effect. Hang the start on that moment, not on a number.
+- With no voice, play the thin part louder (about 4 dB): a quiet opening is lost on a phone. With a voice, 2 dB was enough.
+- Dip the music to a quarter for 10 frames under the biggest hit. It makes room, stops clipping and sounds bigger.
+- A voice moves the story and the fit with it: slide again, check the track is still long enough, and look where its break
+  falls now. The other landings go back on the beat through the voice's pauses (`beat-sync.md`, section 4).
+- One sound per meaning: the same event gets the same sound every time, at a strength that fits.
+
+## Adding a voice to a finished mix
+
+Measured on one film. The user asked for the render after the preview, without a word on the balance.
+- **Set the voice by measurement, not by a volume number.** Compare it with the music above 200 Hz, and measure the voice while it
+  speaks, not over its pauses. This film uses 9 dB over the music, and about 10 is the safe start; at 15 dB one user could no longer hear the music.
+- **Even the voice out first** with a light compressor (3:1). An excited read swings about 8 dB between phrases; that is no
+  reason for a new take.
+- **Make room around it:** room sound with people in it drops to about 16 dB under the music, and the opening boost halves.
+- **Look word by word:** voice against music plus effects for the 0.45 s from each word's start. Half the words were more than
+  10 dB clear. Where one is buried, lower the effect on it, not the whole bed. The last word of a phrase always reads low because
+  the silence after it is counted; leave those alone.
+- **Run Whisper on the finished mix**, once as it is and once with everything under 250 Hz removed, as a stand-in for a phone.
+  Every word must come back. That proves it can be understood, not that it sounds good.
+- **Loudness** about -14 LUFS, peak under -1 dBFS. See where the limiter takes off more than 3 dB: on the biggest landings
+  only is fine (6 of 4,181 slices of 10 ms here).
+
+## Phones cannot play deep bass
+
+Sub thumps, slams and kicks sit almost wholly below 200 Hz, so on a phone the biggest moment can be silent (judged with a 200 Hz filter, not on a real phone). Compare each effect
+with the music above 200 Hz only. Where it loses, add a short dry crack on the same frame at about the same volume number, or
+pick a grittier bass note. Two files on one frame count as one hit (S1).
+
 ## What reads cheap (S2, S3)
 
 | Avoid | Why |
 |---|---|
 | Cartoon sounds: pops, sparkles, chimes, boings | toy-like, off-brand for product UI |
 | Synth UI tones, glitches, typewriter clacks | the stock "tech" kit; reads as a template |
-| Free stock-library packs | heard in countless videos; "too common" |
+| Famous free tracks and stock packs | heard in countless videos; "too common". Single recordings of real objects are fine |
 | Machine sounds: ratchets, servos, gear whirs | mechanical noise, not a product moment |
 | A rising synth glide | reads as a cheap zoom effect, not a reveal |
 | The same sample fired many times in a row | machine-gun effect |
@@ -149,4 +223,7 @@ const bedVolume = (f: number) =>
 - Preview in Studio with sound on, at the volume a viewer would use. Listen once for crowding and once for sync.
 - On a render the user asked for: confirm effect peaks land on their frames (cross-correlate two or three sharp
   effects against the render's audio; a constant offset is the encoder, fix it once in `OUTPUT_OFFSET_F`).
-- Nothing clips: the mixed peak stays under 0 dBFS.
+- No ears available? Run a sound-recognition model on the effects alone, section by section. It cannot judge taste, but it catches a run
+  that reads as gunfire, a buzz that reads as a joke, or a hit that is not heard as a hit. Say that nobody has listened yet.
+- Nothing clips: the mixed peak stays under -1 dBFS. Export the sound alone to check it (a composition with only the audio, `--codec=wav`),
+  and look for the frame where it peaks: usually an effect on top of a kick.

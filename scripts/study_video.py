@@ -132,8 +132,8 @@ def transcribe(wav, language):
     return [{"word": w["word"], "start": float(w["start"]), "end": float(w["end"])} for s in r["segments"] for w in s["words"]]
 
 
-def loudness(wav):
-    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+def loudness(path):  # the original, never a mono copy: that reads 3 dB too quiet
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     got = re.findall(r"I:\s+(-?[\d.]+) LUFS", out)
     return float(got[-1]) if got else None
 
@@ -164,11 +164,13 @@ def run(a):
                            capture_output=True, text=True, check=True).stdout.strip()
     if not sound:
         print("no sound track: speech and loudness skipped")
-    elif not a.no_speech:
+    else:
+        res["lufs"] = loudness(a.video)
+    if sound and not a.no_speech:
         wav = os.path.join(a.out, "audio.wav")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", a.video, "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
         words = json.load(open(a.words)) if a.words else transcribe(wav, a.language)
-        res["speech"], res["lufs"], res["word_times"] = speech(words), loudness(wav), words
+        res["speech"], res["word_times"] = speech(words), words
     json.dump(res, open(os.path.join(a.out, "study.json"), "w"), indent=1)
     show = {k: v for k, v in res.items() if k not in ("word_times", "speech", "big_changes", "richness")}
     print(json.dumps(show))
@@ -201,6 +203,10 @@ def self_test():
         assert r["possible_cuts"] == [3.0], r["possible_cuts"]
         assert 1.8 <= r["longest_still_s"] <= 2.05 and r["moving_share"] < .25, r
         assert os.path.exists(os.path.join(out, "sheet-0.jpg"))
+        tone = os.path.join(d, "tone.mp4")      # the same 1 kHz tone left and right: -18 LUFS, its mono copy would read -21
+        subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-f", "lavfi", "-i", "sine=1000:d=4:r=48000", "-ac", "2", "-af", "pan=stereo|c0=c0|c1=c0", "-c:v", "copy", "-shortest", tone], check=True)
+        r = run(argparse.Namespace(video=tone, out=out, no_speech=True, sheet_fps=5, words=None, language="en"))
+        assert -18.8 < r["lufs"] < -17.3, r["lufs"]
     def toy(boxes, step):                       # squares of given colors sliding over a dark stage
         for k in range(12):
             im = np.full((480, 270, 3), 12, np.uint8)
@@ -216,7 +222,7 @@ def self_test():
     assert s["words"] == 7 and len(s["sentences"]) == 2 and s["gaps_s"] == [.1] and s["sentences"][0]["text"] == "What is it?"
     s = speech([{"word": w, "start": 0, "end": 1} for w in ["It", "is", "real."]] + [{"word": w, "start": 2, "end": 2.2} for w in "thank you all for watching.".split()])
     assert s["words"] == 3 and len(s["dropped"]) == 1, s
-    print("study_video self-test ok: cut vs move, still stretch, color and size of motion, sentences, invented text, sheet")
+    print("study_video self-test ok: cut vs move, still stretch, color and size of motion, sentences, invented text, sheet, loudness")
 
 
 def main():

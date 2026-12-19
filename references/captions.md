@@ -9,9 +9,11 @@
 
 ## The Shorts spec (K1)
 
-- **Type:** big, heavy, white sans with a dark edge (outline or tight shadow), no plate. About **104-128 px on a
-  1080-wide frame**. Face, ink, key word colour, stroke and light or dark theme come from the brand file's
-  Captions section; the white with a dark edge is the default only when it is silent. Never a novelty display face.
+- **Style: the QR film's, always (K4).** `WordCaptions` from `kits/object-handoff.tsx` at its defaults with
+  `font="Avenir Next"`, `accent="#c4fa41"` (or the brand file's accent), `stage`, `glow`: said words regular grey
+  `#8a8a8a`, the word being spoken bold white, the key word bold in the accent with a glowing underline. Never
+  all-white heavy captions, and never override the weights or colours to one value (rejected 18 Dec 2026).
+  About **92-104 px on a 1080-wide frame** (the QR film: 100 at top 300). No plate.
 - **Lines:** one line, or two balanced lines ("in less than / one minute"), never three. Centred.
 - **Chunk:** 1-4 words, prefer 2-4.
 - **Place:** the emptiest height inside the safe area (ledger L4: y 220-1440, x 140-940 on 1080x1920), measured
@@ -104,9 +106,9 @@ Stay clear of the platform's own overlays (title, buttons, progress bar): check 
 
 One key word per line, the word the line is about ("prompt", "chart", "yours"). The colour comes from the brand
 file's Captions section, or the profile. With nothing set, use a tonal step: a value much lighter or darker than the
-rest, a heavier weight, or the inverse bar used for the karaoke word. A bright yellow key word is a proven Shorts
-convention (it was approved on screen-led how-to Shorts); use it only when the profile asks for it, and then on
-exactly one word per line. Never a stray coloured word at the end of a tall line.
+rest, a heavier weight, or the inverse bar used for the karaoke word. Under K4 the key word is bold in the accent
+(lime `#c4fa41` by default) with its glowing underline; a single word may take its own meaning colour through its
+`tint` (the QR film's red "can't"). Never a stray coloured word at the end of a tall line.
 
 Key words come from the script, never from demo data in the footage (H5).
 
@@ -121,6 +123,10 @@ Every caption and every on-screen word must read on a phone:
 ## Traps
 
 - Captions timed from script estimates and never re-timed to the real voice.
+- Re-timing to the real voice and losing the first caption on frame 0, because the voice starts a few frames in. Pin the first
+  word to frame 0.
 - Three-line captions from long phrases that were never split.
 - A caption that covers the result the line is talking about.
 - Captions on a promo or brand film (K2).
+- Captions forced to one colour and one heavy weight (all-white Inter 800): the grey, white and accent steps of K4 are
+  what make the spoken word and the key word read.

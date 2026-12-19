@@ -157,8 +157,18 @@ table. Two of our worst faults were a corner that vanished and a tray that stood
 These come with 208 to 228 words a minute: about one big change every 3 to 7 words. At our slower voice (V7) the same
 plan gives fewer per 10 s. Count words per change, not seconds.
 
-Sound: overall level is -17 LUFS in all five. Whether hits land on picture changes was tested and not shown (matches
-were no better than chance), so no rule here. `sound.md` decides.
+Sound: taken apart for one of the five only (17 Dec 2026), with the voice removed and in full stereo.
+- **No sound effects were found**, only a voice and one music track. In the ten pauses looked at closely every sharp sound was
+  a spoken consonant, and no band of sound met picture changes clearly more often than chance. A quiet effect mixed to the
+  centre under a word cannot be ruled out.
+- **The music is a chord pattern, not a tune**: B minor or D major, 120 BPM, soft short notes on every sixteenth, almost all between
+  250 and 1,200 Hz, about 16 dB under the voice (5 dB once the kick is in). Nothing in the bass and nothing bright, so the voice has the room.
+- **It tells the story by adding and taking away one layer at a time**: pattern alone for 15 s, a bare kick on every beat for
+  16 s (no snare, no hats), kick out and the pattern melts into a held chord, a low note joins for 7 s, the sound opens up for
+  2 s, then the music is gone and the closing call to action is voice alone.
+- It changes on its own 8-bar grid, not on cuts (22 picture changes: no better than chance).
+- Loudness -14.1 LUFS, peak -0.9 dBFS. An earlier version of this page said -17 for all five: that came from a mono copy, which
+  reads 3 dB too low. The other four have not been measured again.
 
 ## Our rules still win
 

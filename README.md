@@ -24,11 +24,11 @@ Then ask Claude for "a 30 s release promo for <your-brand>" or "a Short showing 
 - `references/` ledger, taste, motion, beat sync, sound, voice, captions, copy, render, QA, reference match, visual traits, formats, styles
 - `cards/` motion moves; `cards/rejected/` moves that failed review
 - `kits/`, `templates/` Remotion code to copy into a project
-- `scripts/` beat grid, onset check, voice, Whisper check, stills, captions, study a video, reference match score
+- `scripts/` beat grid, onset check, voice, Whisper check, stills, captions, study a video, trace a move and name its curve, reference match score
 - `brands/`, `profile/` forms you fill in once
 
 ## Status
 
-Status: 54 cards (38 approved or draft, 16 rejected), 21 kits, 8 templates, 11 scripts. Not yet validated by a full real-world rebuild.
+Status: 54 cards (38 approved or draft, 16 rejected), 21 kits, 8 templates, 12 scripts. Not yet validated by a full real-world rebuild.
 
 MIT licensed.

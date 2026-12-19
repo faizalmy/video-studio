@@ -24,6 +24,8 @@ Plan at about **155 words per minute** with a short breath between sentences.
 
 `words = seconds * 155 / 60`. Never speed up the voice or the cursor to make a line fit; give it more room or cut
 words. (v3 ignores the `speed` setting anyway.) Raw v3 runs near 170 wpm; the breath pass below brings it to ~155.
+An excited read is faster: one take (`eleven_v4`, one paragraph, 108 words) ran 179 wpm with pauses for a tenth of it, so a
+film timed at 155 was 9 s too long for it. Expect that gap, and fill it as in section 8.
 
 ## 2. The call
 
@@ -81,7 +83,9 @@ few true script words, not silence.
 **Breaths.** Insert a 0.4 s pause after each sentence end (`. ? ! :`), at the **quietest 10 ms** of the gap
 between the two words (searched 0.1 s past each edge), never at Whisper's gap midpoint: that can sit inside a
 word's tail and chop it. Both edges of each inserted pause should read under about -55 dB. Shift the word times
-by the pauses inserted before them. An action-heavy beat can take a longer gap (0.8 s).
+by the pauses inserted before them. **Only inside a real pause:** where the voice runs straight on, even the quietest
+10 ms is a hole in the speech. Whisper reads through such a hole and a click test does not see it, so `voice.py post`
+checks for real silence, skips the place and says so. An action-heavy beat can take a longer gap (0.8 s).
 
 ```python
 def quietest(a, t0, t1, sr=48000, win=0.01):
@@ -122,8 +126,14 @@ Flag a beat for regeneration when:
 - **Word count is short.** v3 can drop a whole sentence while its alignment still matches the text; a beat with
   clearly fewer words than the script (and a wpm far above 170) dropped one.
 - **Extra words** appear after the last scripted word (cut them, section 5).
-- **Changed words** that matter: "screens" vs "screams", "in" vs "on". Check these by ear; Whisper also writes
-  numbers as digits and may hear a right word wrong, or a wrong word right.
+- **Changed words** that matter: "screens" vs "screams", "in" vs "on". Check these by ear; Whisper may hear a right
+  word wrong, or a wrong word right.
+
+Never pay for a retake on the flag alone; read what changed. Whisper writes numbers as digits, and that once marked a
+take with every word right "REGENERATE?". The script now compares 0 to 999 as words; years and longer numbers can still trip it.
+It also moves early word starts. Whisper starts the first word after a pause too soon: by up to 0.4 s on one raw take (14 of 108
+words), and by up to 1 s once silence had been added to it. Captions then light up in the silence. Under music it cannot
+correct this, so take word times from the clean voice, never from the mix. Its wpm counts "twenty-three" as two words.
 
 Then the user listens to every brand word and every flagged spot. A word can transcribe right and still sound
 wrong.
@@ -134,9 +144,26 @@ wrong.
 - More than ~1 s of action with nothing said is dead air (V8): rewrite the line to describe the action as it
   happens, then regenerate the beat.
 - A sentence that lists several actions makes the screen rush. Split the wav at its existing pauses and add a gap
-  sized to each action (~0.8-1.2 s); find pauses with `ffmpeg -af silencedetect=noise=-42dB:d=0.04` and cut
-  mid-pause. Trust the silence over Whisper's word starts, which can run early.
+  sized to each action (~0.8-1.2 s); find pauses with `silences()` in `scripts/whisper_check.py` and cut mid-pause.
 - The user previews the voice in place before anything is rendered (R1).
+
+## 8. A voice for a film that is already animated
+
+Done once: a 45 s film timed on estimates, a 36 s take, a 42 s result. No words cut, no speed change, no move redrawn.
+It works because every move, caption and sound was already hung on a word or a shot start, not on a frame number.
+
+1. **Try the new script on a copy of the project before paying.** Types pass, every move and sound still finds its word, and
+   the captions hold the same words as the script. A broken anchor is free to fix there.
+2. **Keep the raw take untouched.** One small script reads it and writes two files: the voice with its pauses, and a json of
+   word frames that the film reads instead of the estimates. Change the script and run it again; never edit the two by hand.
+3. **List every story moment with the frames until the next one.** Where a move no longer fits, in this order: start it earlier
+   (up to about 0.5 s before its word, B7), add silence before the next phrase, shorten the move.
+4. **Add silence only in real pauses** (at least 0.13 s, 34 dB under the loudest speech), and let the script stop if a cut falls
+   outside one. Eleven pauses of 0.1 to 0.8 s gave the film 4 s back. Some phrases have no pause before them: put the
+   room one phrase earlier or later.
+5. **Use the same pauses to put the big landings on the beat** (`beat-sync.md`, section 4).
+6. **Put the first caption on frame 0**, even if the voice starts a few frames later (P1).
+7. **Check:** stills at every moment that moved and between them, the jump check in `qa.md`, then the mix check in `sound.md`.
 
 ## Traps
 
@@ -144,3 +171,4 @@ wrong.
 - Splicing one fixed word from another take: only as a free fix the user accepts by ear; if rejected, regenerate.
 - Overwriting a file the editor or NLE already cached: write the new take under a new name.
 - Generating before the script is final: every later word change costs a beat.
+- Putting a pause where the film needs room instead of where the voice breathes.

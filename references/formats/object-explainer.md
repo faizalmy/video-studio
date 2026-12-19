@@ -27,10 +27,11 @@ it. The script and captions are the same in both families.
 | What | Reference | Ours |
 |---|---|---|
 | Frame | 1080 x 1920, 60 fps | same size; 60 fps only for this format, its moves last 4 to 12 frames |
-| Length | 51 to 72 s, 179 to 250 words | 40 to 45 s, about 100 to 110 words (V7), or longer if the user asks |
+| Length | 51 to 72 s, 179 to 250 words | 40 to 45 s, about 100 to 110 words (V7), or longer if the user asks. Built once with a voice: 108 words, 42 s, 4 s of it added pauses |
 | Sentences | 11 to 13 words on average, 3 to 23 | same |
 | Pause between sentences | 0.1 to 0.4 s | same (V8) |
-| Loudness | -17 LUFS | `sound.md` decides |
+| Loudness | -14 LUFS (one of five measured) | `sound.md` decides |
+| Effects | none found (one of five checked) | about 8 per 30 s at most (S1), none is fine under a voice |
 
 ## Script: six slots
 
@@ -65,7 +66,7 @@ Write our own sentence. The shape can be reused, the line cannot (P5).
 ### Line rules
 
 - One fact per sentence. If a sentence needs two pictures, it is two sentences.
-- Link with But, So, Then, Yet. Never "also" or "and another thing".
+- Link with But, So, Then, Yet. Never "also" or "and another thing". "And" may join two short sentences that belong together (W8).
 - Concrete nouns over ideas: "a stack of paper about 11 stories tall", not "a very long document".
 - Every number has a source on screen or in the plan (H4), in small type next to the number.
 

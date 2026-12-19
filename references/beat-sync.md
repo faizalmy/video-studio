@@ -154,6 +154,7 @@ export const words = (b: Beat) => ({
 ```
 
 - Whisper writes numbers as digits and may merge or split words; anchor on a nearby plain word plus an offset.
+- Raw Whisper starts the first word after a pause too soon. `whisper_check.py` corrects it; other word lists may not be.
 - A beat's length = its voice plus a short hold, not a grid count.
 - More than ~1 s of action with nothing said is dead air (V8): rewrite the line, do not pad.
 
@@ -161,6 +162,27 @@ export const words = (b: Beat) => ({
 
 Each voice line starts on its scene's first beat. Scene length = the line's length rounded up to whole beats, so
 retiming stays one number. The bed ducks under each line (`sound.md`).
+
+### Mixed: one long take over one uncut track
+
+The words cannot move, but the silence between phrases can. Use it to land the big moves on the beat.
+
+1. Slide the track so its drop sits on the film's biggest landing. That landing is now fixed.
+2. Work outwards from it: later landings first to last, then earlier ones last to first.
+3. Give each landing a pause of its own, lying between it and the landing fixed before it. Then setting one never moves
+   another. The pause must be a real one (`voice.md`, section 8).
+
+```python
+# add[k] = silence put before word k, s;  now(k) = word k's time with every pause so far;  slam() = the fixed landing
+for word, offset, pause in LANDINGS:                     # offset = landing minus word, s
+    off = (now(word) + offset - slam()) / BEAT           # beats away from the slam
+    miss = (round(off) - off) * BEAT * (1 if word > SLAM_WORD else -1)   # before the slam, more silence moves it earlier
+    if add[pause] + miss < 0.03: miss += BEAT            # never less than no pause
+    add[pause] += miss
+```
+
+On one 42 s film at 116 BPM this put eight landings within 0.03 of a beat, changing each pause by less than half a beat. The
+music's own attacks then sat within 5 ms of the three that were measured.
 
 ## 5. Check every cut
 

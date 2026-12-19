@@ -23,6 +23,10 @@ After every edit, hand over the Studio preview, not a file:
    and anything you could not check (motion feel, sound).
 3. Stop there. Do not offer a render in the same message; the user asks when they want one.
 
+To let the user open it on a phone on the same Wi-Fi: start Studio with `--ipv4` and give them `http://<computer's address>:<port>/<Id>`.
+Anyone on that network can open it too. To check a served file, read the static path from the page (`/static-<hash>/`): a wrong
+path returns a web page with status 200, not an error.
+
 Wording to copy:
 
 > Updated in Studio, composition `<Id>`: <change> at <0:12-0:15> (frames <720-900>). Not checked: <what>.
@@ -47,17 +51,21 @@ Write stills to a scratch folder, never into `out/` or `public/`. Contact sheets
 
 ```bash
 # 1080p composition at its own size
-npx remotion render <entry> <CompId> out/<name>.mp4 --codec=h264 --crf=18
+npx remotion render <entry> <CompId> out/<name>.mp4 --codec=h264 --crf=18 --color-space=bt709
 
 # 4K from a 1080p composition: scale the output, not the layout
-npx remotion render <entry> <CompId> out/<name>.mp4 --codec=h264 --crf=18 --scale=2
+npx remotion render <entry> <CompId> out/<name>.mp4 --codec=h264 --crf=18 --color-space=bt709 --scale=2
 ```
 
 - Compositions are authored at 1080 wide (1920x1080 or 1080x1920); export 4K with `--scale=2`. Captures and
   rasters must already be 2x or better or `--scale=2` only enlarges blur (shotcraft Q2).
 - `<name>` comes from the brand file's output names, else the composition id. Same name every time (H9).
-- After the render: confirm duration, size and audio stream with `ffprobe`, look at the first and last
-  frames, and say where the file is. Then stop.
+- Without `--color-space=bt709` our files came out with no colour tag (`ffprobe` says `unknown`), so each player guesses.
+- After the render, check the file itself, not the preview: duration, frame count, size and audio stream with `ffprobe`; a sheet
+  of frames from the file, first and last included; `blackdetect` and `freezedetect`; its sound lined up against the mix;
+  and, with a voice, Whisper on its sound. Say where the file is. Then stop.
+- A smaller copy to send: encode it in two passes from the full file at `limit in bits / seconds`, less the audio and a
+  tenth for safety, and copy the audio stream as it is.
 - Never delete or move older renders the user did not ask about.
 
 ## Variants as duplicate compositions

@@ -137,8 +137,14 @@ def quietest(a, t0, t1, win=0.01):
 
 
 def breaths(a, words, gap=0.4):
-    """Insert `gap` s of silence after each sentence end (. ? ! :). Returns (audio, shifted words, count)."""
-    cuts = [quietest(a, x["end"], y["start"]) for x, y in zip(words, words[1:]) if x["word"].strip()[-1:] in ".?!:"]
+    """Insert `gap` s of silence after each sentence end (. ? ! :). Returns (audio, shifted words, count).
+    Only inside a real pause: where the voice runs straight on, even the quietest 10 ms is a hole in the speech."""
+    real, cuts = whisper_check.silences(a.mean(1), SR, least=0.06), []
+    for x, y in zip(words, words[1:]):
+        if x["word"].strip()[-1:] in ".?!:":
+            c = quietest(a, x["end"], y["start"])
+            if any(s - 0.02 <= c <= e + 0.02 for s, e in real): cuts.append(c)   # 20 ms: the window the level is read in
+            else: print(f"no breath after '{x['word'].strip()}' at {x['end']:.2f}s: the voice runs straight on")
     parts, prev = [], 0
     for c in cuts:
         i = int(c * SR)
@@ -311,6 +317,8 @@ def self_test():
     assert abs(w2[2]["start"] - 1.35) < 1e-6 and abs(w2[3]["start"] - 2.45) < 1e-6, w2
     ins = int(quietest(a, 0.7, 0.95) * SR)
     assert 0.7 * SR < ins < 0.95 * SR and np.abs(b[ins:ins + int(0.4 * SR)]).max() == 0
+    run_on = np.concatenate([tone(0.3), tone(0.1) * 0.1, tone(0.3)])   # 20 dB quieter is a soft sound, not a pause
+    assert breaths(run_on, [{"word": "Stop.", "start": 0.0, "end": 0.3}, {"word": "Go", "start": 0.4, "end": 0.7}])[2] == 0
     c, w3, nj = cut_junk(b, w2, "Drag rows. Done.")
     assert nj == 1 and [x["word"] for x in w3] == ["Drag", "rows.", "Done."] and len(c) / SR < w2[3]["start"] + 0.3
     noisy = np.concatenate([tone(0.5), tone(0.3, 90) * 0.05, sil(0.5)])

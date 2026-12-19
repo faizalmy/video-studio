@@ -14,15 +14,39 @@ count is short, extra words follow the last scripted word, or similarity is unde
 Transcriber: mlx_whisper (whisper-large-v3-turbo) when importable, else openai-whisper (turbo). numba, which
 both pull in, breaks on numpy 2.3+: run in an env pinned below it, without touching the system numpy:
   uv run --python 3.12 --with "numpy<2.3" --with mlx-whisper python whisper_check.py beat.wav script.txt
-Whisper writes numbers as digits and may split or merge words; check flagged words by ear.
+Whisper writes numbers as digits: they are compared as words, so "23" matches "twenty-three". It also starts a word
+inside the silence before it: each start is moved to where that silence ends. It may split or merge words; check
+flagged words by ear.
 """
-import argparse, difflib, importlib.util, json, os, re, sys
+import argparse, difflib, importlib.util, json, os, re, subprocess, sys
 
 MLX_MODEL = "mlx-community/whisper-large-v3-turbo"
 
 
+def silences(m, sr, least=0.13, under=34):
+    """[(start, end)] of every stretch of mono audio `m` that stays `under` dB below its loudest 20 ms for `least` s.
+    Finds nothing under music, on purpose."""
+    import numpy as np
+    h = sr // 200
+    power = np.convolve(np.asarray(m, np.float64) ** 2, np.ones(4 * h) / (4 * h), "same")[::h]
+    quiet = power < max(power.max(), 1e-9) * 10 ** (-under / 10)
+    edge = np.flatnonzero(np.diff(np.r_[0, quiet.astype(int), 0]))
+    return [(a * h / sr, b * h / sr) for a, b in zip(edge[::2], edge[1::2]) if (b - a) * h / sr >= least]
+
+
+def wake(words, quiet):
+    """Whisper starts a word up to a second early, inside the silence before it. Move such a start to the silence's end."""
+    for k, w in enumerate(words):
+        after = words[k + 1]["start"] + 0.1 if k + 1 < len(words) else float("inf")
+        for a, b in quiet:
+            if a - 0.08 <= w["start"] < b < after:
+                w["start"] = round(b, 3); w["end"] = max(w["end"], round(b + 0.05, 3))
+    return words
+
+
 def transcribe(path):
     """[{word, start, end}] with word timestamps. Downloads the model on first use."""
+    import numpy as np
     try:
         import mlx_whisper
         r = mlx_whisper.transcribe(path, path_or_hf_repo=MLX_MODEL, word_timestamps=True)
@@ -32,12 +56,29 @@ def transcribe(path):
         except ImportError:
             raise SystemExit("whisper_check: install mlx-whisper (Apple silicon) or openai-whisper, numpy<2.3")
         r = whisper.load_model("turbo").transcribe(path, word_timestamps=True)
-    return [{"word": w["word"].strip(), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
-            for s in r["segments"] for w in s.get("words", [])]
+    words = [{"word": w["word"].strip(), "start": round(float(w["start"]), 3), "end": round(float(w["end"]), 3)}
+             for s in r["segments"] for w in s.get("words", [])]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    return wake(words, silences(np.frombuffer(raw, np.float32), 16000))
+
+
+ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+        "eighteen nineteen").split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spell(d):
+    """Digits as spoken words. shortcut: 0 to 999, longer numbers and years stay digits; add them when a script needs one."""
+    n = int(d)
+    if n > 999 or d != str(n): return [d]
+    if n < 20: return [ONES[n]]
+    if n < 100: return [TENS[n // 10 - 2]] + ([ONES[n % 10]] if n % 10 else [])
+    return [ONES[n // 100], "hundred"] + (spell(str(n % 100)) if n % 100 else [])
 
 
 def norm(s):
-    return re.findall(r"[a-z0-9']+", s.lower())
+    return [x for w in re.findall(r"[a-z0-9']+", s.lower()) for x in (spell(w) if w.isdigit() else [w])]
 
 
 def compare(script, words):
@@ -88,9 +129,23 @@ def self_test():
     assert r["flag"] and r["extra_after_end"], r
     r = compare(script, w("Drag a row to reorder it. Then pin the column you care a bout."))
     assert ("about", "a bout") in r["diffs"], r
+    r = compare("Ruin twenty-three, not seventy.", w("Ruin 23, not 70."))
+    assert not r["flag"] and r["ratio"] == 1.0, r     # digits are not a bad take
+    assert norm("105 007 2026") == ["one", "hundred", "five", "007", "2026"]
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
+    if np is not None:                                # tone 0-0.5 s, silence to 1.0 s, tone: a start at 0.6 s belongs at 1.0 s
+        t = np.arange(16000) / 16000
+        m = np.concatenate([np.sin(1400 * t[:8000]), np.zeros(8000), np.sin(1400 * t[:8000])])
+        q = silences(m, 16000)
+        assert len(q) == 1 and abs(q[0][1] - 1.0) < 0.02, q
+        got = wake([{"word": "a", "start": 0.0, "end": 0.5}, {"word": "b", "start": 0.6, "end": 0.9}], q)
+        assert got[0]["start"] == 0.0 and abs(got[1]["start"] - 1.0) < 0.02 and got[1]["end"] > got[1]["start"], got
     assert with_frames(w("one two", 1.0), 30)[1]["frame"] == 42
     assert load_script("just text") == "just text"
-    print("whisper_check self-test ok: clean take passes, dropped sentence and extra words flagged")
+    print("whisper_check self-test ok: clean take passes, dropped sentence and extra words flagged, digits read as words, early starts moved")
 
 
 def main():

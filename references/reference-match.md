@@ -35,6 +35,7 @@ Each step hides errors in the next, so do not tune light while the camera is sti
 3. **The rule behind it.** Plot size, opacity and count against something physical before writing keyframes. In the
    test shot, labels and dots did not fade on a timeline: a label switched on when the gap above it reached
    16 px, and dots stopped below 9 px. One rule replaced dozens of keyframes and fixed the frames between (X4).
+   Measure each move with `scripts/trace_move.py` (track, then ease) instead of guessing its curve.
 4. **Light and colour.** Fit the colour response on a flat frame first (least squares), then glows, then flashes.
 5. **Type.** Identify the font, then fit size, weight, letter spacing and centre against crops of the reference.
    Text in a page capture can drift a few pixels along a line even when the layout is right.
